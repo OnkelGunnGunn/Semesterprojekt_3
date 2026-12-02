@@ -42,21 +42,69 @@ DTMFReceiver::DTMFReceiver()
 {
     sequenceLength = 0;
     receivedSequence[0] = '\0';
+
+    recordingSequence = false;
+    sequenceComplete = false;
 }
 
-// Tilføjer et tegn til sekvensen
+// Behandler en ny modtaget tone
+void DTMFReceiver::processKey(char key)
+{
+    // A starter en ny sekvens
+    if (key == 'A')
+    {
+        clearSequence();
+
+        recordingSequence = true;
+        sequenceComplete = false;
+
+        return;
+    }
+
+    // B afslutter sekvensen
+    if (key == 'B')
+    {
+        if (recordingSequence)
+        {
+            recordingSequence = false;
+            sequenceComplete = true;
+        }
+
+        return;
+    }
+
+    // Gem kun toner mellem A og B
+    if (recordingSequence)
+    {
+        addToSequence(key);
+    }
+}
+
+
+
+// Tilføjer en tone til sekvensen
 void DTMFReceiver::addToSequence(char key)
 {
-    // Kontroller at der er plads
     if (sequenceLength < MAX_SEQUENCE_LENGTH - 1)
     {
         receivedSequence[sequenceLength] = key;
 
         sequenceLength++;
 
-        // Afslut string
         receivedSequence[sequenceLength] = '\0';
     }
+}
+
+// Er vi i gang med at optage?
+bool DTMFReceiver::isRecording() const
+{
+    return recordingSequence;
+}
+
+// Er sekvensen afsluttet?
+bool DTMFReceiver::isSequenceComplete() const
+{
+    return sequenceComplete;
 }
 
 // Returnerer hele sekvensen
@@ -308,11 +356,9 @@ char DTMFReceiver::readKey()
 {
     previousKey = key;
 
-    // Gem den nye tone i sekvensen
-    addToSequence(key);
+    processKey(key);
 
     return key;
 }
-
     return '\0';
 }

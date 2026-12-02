@@ -24,6 +24,9 @@ public:
     // Nulstiller sekvensen
     void clearSequence();
 
+    bool isRecording() const;
+    bool isSequenceComplete() const;
+
 private:
 
     static constexpr int MAX_SEQUENCE_LENGTH = 32;
@@ -31,7 +34,11 @@ private:
     char receivedSequence[MAX_SEQUENCE_LENGTH];
     int sequenceLength;
 
+    bool recordingSequence;
+    bool sequenceComplete;
+
     void addToSequence(char key);
+    void processKey(char key);
 
     // MCP3002
     uint16_t readMCP3002();
