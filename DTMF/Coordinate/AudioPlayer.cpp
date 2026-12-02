@@ -3,6 +3,8 @@
 #include <iostream>
 #include <cmath>
 
+#define M_PI 3.14159265358979323846
+
 AudioPlayer::AudioPlayer()
 {
     stream = nullptr;
@@ -67,6 +69,6 @@ void AudioPlayer::playSequence(const std::string& data, const DTMFEncoder& encod
 
         playTone(frequencies.first, frequencies.second);
 
-        Pa_Sleep(250);
+        Pa_Sleep(500);
     }
 }

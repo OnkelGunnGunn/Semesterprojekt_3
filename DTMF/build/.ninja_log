@@ -1,0 +1,10 @@
+# ninja log v7
+37	584	8179092052576882	CMakeFiles/DTMF.dir/Coordinate/DTMFEncoder.cpp.obj	e1d2368a08b0b4d8
+29	595	8179092052453069	CMakeFiles/DTMF.dir/Coordinate/Coordinate.cpp.obj	9c4e0dac3ac62d5
+21	624	8179092052423046	CMakeFiles/DTMF.dir/main.cpp.obj	3871849402ff5b2c
+45	762	8179092052663689	CMakeFiles/DTMF.dir/Coordinate/AudioPlayer.cpp.obj	97ff71f2ed194591
+762	993	8179092059824146	DTMF.exe	3b30be6f0e031379
+84	738	8179121382900674	build.ninja	3af9581b50efa6e6
+84	738	8179121382900674	C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/build/cmake_install.cmake	3af9581b50efa6e6
+54	757	8179121384197605	CMakeFiles/DTMF.dir/Coordinate/AudioPlayer.cpp.obj	97ff71f2ed194591
+758	996	8179121391187228	DTMF.exe	3b30be6f0e031379
