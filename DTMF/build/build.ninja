@@ -44,8 +44,8 @@ cmake_ninja_workdir = C$:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/
 
 build cmake_object_order_depends_target_DTMF: phony || .
 
-build CMakeFiles/DTMF.dir/main.cpp.obj: CXX_COMPILER__DTMF_unscanned_ C$:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/main.cpp || cmake_object_order_depends_target_DTMF
-  DEP_FILE = CMakeFiles\DTMF.dir\main.cpp.obj.d
+build CMakeFiles/DTMF.dir/test.cpp.obj: CXX_COMPILER__DTMF_unscanned_ C$:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/test.cpp || cmake_object_order_depends_target_DTMF
+  DEP_FILE = CMakeFiles\DTMF.dir\test.cpp.obj.d
   FLAGS = -std=gnu++17
   INCLUDES = -IC:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF -IC:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/Coordinate
   OBJECT_DIR = CMakeFiles\DTMF.dir
@@ -76,6 +76,14 @@ build CMakeFiles/DTMF.dir/Coordinate/AudioPlayer.cpp.obj: CXX_COMPILER__DTMF_uns
   OBJECT_FILE_DIR = CMakeFiles\DTMF.dir\Coordinate
   TARGET_SUPPORT_DIR = CMakeFiles\DTMF.dir
 
+build CMakeFiles/DTMF.dir/Communication/PicoCommunication.cpp.obj: CXX_COMPILER__DTMF_unscanned_ C$:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/Communication/PicoCommunication.cpp || cmake_object_order_depends_target_DTMF
+  DEP_FILE = CMakeFiles\DTMF.dir\Communication\PicoCommunication.cpp.obj.d
+  FLAGS = -std=gnu++17
+  INCLUDES = -IC:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF -IC:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/Coordinate
+  OBJECT_DIR = CMakeFiles\DTMF.dir
+  OBJECT_FILE_DIR = CMakeFiles\DTMF.dir\Communication
+  TARGET_SUPPORT_DIR = CMakeFiles\DTMF.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target DTMF
@@ -84,7 +92,7 @@ build CMakeFiles/DTMF.dir/Coordinate/AudioPlayer.cpp.obj: CXX_COMPILER__DTMF_uns
 #############################################
 # Link the executable DTMF.exe
 
-build DTMF.exe: CXX_EXECUTABLE_LINKER__DTMF_ CMakeFiles/DTMF.dir/main.cpp.obj CMakeFiles/DTMF.dir/Coordinate/Coordinate.cpp.obj CMakeFiles/DTMF.dir/Coordinate/DTMFEncoder.cpp.obj CMakeFiles/DTMF.dir/Coordinate/AudioPlayer.cpp.obj | C$:/msys64/ucrt64/lib/libportaudio.dll.a
+build DTMF.exe: CXX_EXECUTABLE_LINKER__DTMF_ CMakeFiles/DTMF.dir/test.cpp.obj CMakeFiles/DTMF.dir/Coordinate/Coordinate.cpp.obj CMakeFiles/DTMF.dir/Coordinate/DTMFEncoder.cpp.obj CMakeFiles/DTMF.dir/Coordinate/AudioPlayer.cpp.obj CMakeFiles/DTMF.dir/Communication/PicoCommunication.cpp.obj | C$:/msys64/ucrt64/lib/libportaudio.dll.a
   LINK_LIBRARIES = -lwinmm  -lole32  C:/msys64/ucrt64/lib/libportaudio.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\DTMF.dir
   POST_BUILD = cd .

@@ -35,8 +35,7 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(Pico 
-main.cpp
+add_executable(Pico main.cpp
 DTMFReceiver.cpp
 FrequencyMeter.cpp
  )

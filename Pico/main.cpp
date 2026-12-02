@@ -1,12 +1,4 @@
-
-#include <iostream>
-#include <string>
 #include <stdio.h>
-
-#include "../DTMF/Coordinate/Coordinate.h"
-#include "../DTMF/Coordinate/DTMFEncoder.h"
-#include "../DTMF/Coordinate/AudioPlayer.h"
-#include "../DTMF/Coordinate/AudioReceiver.h"
 
 #include "pico/stdlib.h"
 #include "DTMFReceiver.h"
@@ -14,19 +6,15 @@
 int main()
 {
     stdio_init_all();
-    sleep_ms(2000);
 
-    DTMFEncoder encoder;
-    AudioPlayer player;
+    sleep_ms(2000);
 
     DTMFReceiver receiver;
 
     receiver.begin();
 
-    printf("DTMF Receiver started\n");
-    printf("Press A to start recording\n\n");
-
-    player.initialize();
+    printf("DTMF RECEIVER READY\n");
+    fflush(stdout);
 
     while (true)
     {
@@ -34,35 +22,18 @@ int main()
 
         if (key != '\0')
         {
-            printf("Tone received: %c\n", key);
+            printf("KEY:%c\n", key);
+            printf("Recording: %d\n", receiver.isRecording());
+            fflush(stdout);
         }
 
-        // Sekvensen er afsluttet
         if (receiver.isSequenceComplete())
         {
-            printf("\n========================\n");
-            printf("Sequence received: %s\n",
-                   receiver.getReceivedSequence());
-            printf("========================\n\n");
+            printf("SEQUENCE COMPLETE!\n");
+            printf("SEQ:%s\n", receiver.getReceivedSequence());
+            fflush(stdout);
 
-            // Afspil den modtagne sekvens igen
-            printf("Playing received sequence...\n");
-
-            player.playSequence(
-                receiver.getReceivedSequence(),
-                encoder
-            );
-
-            printf("Playback finished!\n\n");
-
-            // Nulstil modtageren til næste sekvens
             receiver.clearSequence();
-
-            // Vent på næste A
         }
-
-        sleep_ms(1);
-    }
-
-    return 0;
+     }
 }

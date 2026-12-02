@@ -118,6 +118,9 @@ void DTMFReceiver::clearSequence()
 {
     sequenceLength = 0;
     receivedSequence[0] = '\0';
+
+    recordingSequence = false;
+    sequenceComplete = false;
 }
 
 // -------------------------
