@@ -29,7 +29,7 @@ public:
 
 private:
 
-    static constexpr int MAX_SEQUENCE_LENGTH = 32;
+    static constexpr int MAX_SEQUENCE_LENGTH = 120;
 
     char receivedSequence[MAX_SEQUENCE_LENGTH];
     int sequenceLength;
@@ -50,7 +50,7 @@ private:
 
     // Sampling
     static constexpr int SAMPLE_RATE = 8000;
-    static constexpr int N = 205;
+    static constexpr int N = 200;
     static constexpr int SAMPLE_PERIOD_US = 1000000 / SAMPLE_RATE;
 
     // Mikrofonmålinger

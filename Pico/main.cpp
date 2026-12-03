@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+#include <string.h>
 #include "pico/stdlib.h"
 #include "DTMFReceiver.h"
 
@@ -31,6 +32,7 @@ int main()
         {
             printf("SEQUENCE COMPLETE!\n");
             printf("SEQ:%s\n", receiver.getReceivedSequence());
+            printf("SEQ Length: %d\n", strlen(receiver.getReceivedSequence()));
             fflush(stdout);
 
             receiver.clearSequence();
