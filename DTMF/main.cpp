@@ -30,13 +30,14 @@ int main()
 
     std::string EncodedData = encoder.encode(PosToString);
 
-    std::string message = "6666A1111B";
+    std::string message = "AAAAA1234567890CCCD*#1234567890CCCD*#1234567890CCCD*#1234567890CCCD*#1234567890CCCD*#BBBB";
 
     player.initialize();
 
     player.playSequence(message, encoder);
 
-    // player.playSequence(EncodedData, encoder);
+    //player.playSequence(EncodedData, encoder);
     player.~AudioPlayer();
     return 0;
 }
+

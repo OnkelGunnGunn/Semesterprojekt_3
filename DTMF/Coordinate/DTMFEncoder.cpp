@@ -42,7 +42,7 @@ std::pair<int, int> DTMFEncoder::getFrequency(char key) const
 std::string DTMFEncoder::encode(const std::string& data) const
 {
     std::string encoded;
-
+    encoded += "A";
     for (char c : data)
     {
         if (c == '.')
@@ -59,6 +59,7 @@ std::string DTMFEncoder::encode(const std::string& data) const
             encoded += c;
         }
     }
+    encoded += "B";
 
     return encoded;
 }
