@@ -7,11 +7,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Find source files
-add_executable(DTMF test.cpp
+add_executable(DTMF NyMic.cpp
     Coordinate/Coordinate.cpp
     Coordinate/DTMFEncoder.cpp
     Coordinate/AudioPlayer.cpp
     Communication/PicoCommunication.cpp
+    Coordinate/DTMFReceiver.cpp
+    Coordinate/DTMFDecoder.cpp
 )
 
 # Include directories

@@ -1,6 +1,9 @@
+
 #include <iostream>
 #include <string>
+#include <chrono>
 
+#include "Coordinate/Coordinate.h"
 #include "Coordinate/DTMFEncoder.h"
 #include "Coordinate/AudioPlayer.h"
 #include "Communication/PicoCommunication.h"
@@ -11,31 +14,128 @@ int main()
     AudioPlayer player;
     PicoCommunication pico("COM12");
 
-    // Initialiser lyd
+    // --------------------------------
+    // 1. Initialisering
+    // --------------------------------
+
     player.initialize();
 
-    // Forbind til Pico
     if (!pico.connect())
     {
-        std::cout << "Could not connect to Pico!" << std::endl;
+        std::cerr << "Could not connect to Pico!" << std::endl;
         return 1;
     }
 
-    std::cout << "DTMF System ready!" << std::endl;
-    std::cout << "Waiting for sequence...\n" << std::endl;
+    std::cout << "\nDTMF SYSTEM READY!" << std::endl;
 
-    std::string sequence;
+    // --------------------------------
+    // 2. Opret koordinater
+    // --------------------------------
 
-    while (true)
+    Coordinate position(22.1111, 22.2222, 67);
+
+    std::string positionString = position.toString();
+
+    std::string encodedData = encoder.encode(positionString);
+
+    std::cout << "Coordinates: " << positionString << std::endl;
+    std::cout << "Encoded data: " << encodedData << std::endl;
+
+    // --------------------------------
+    // 3. Handshake
+    // --------------------------------
+
+    bool confirmed = false;
+
+    while (!confirmed)
     {
-        if (pico.readSequence(sequence))
+        std::cout << "\nSending DD to robot..." << std::endl;
+
+        // Afspil DD gennem højttalerne
+        player.playSequence("DD", encoder);
+
+        std::cout << "Waiting for robot confirmation..." << std::endl;
+
+        // Vent op til 5 sekunder på DD fra Pico
+        confirmed = pico.waitForMessage("DD", 5000);
+
+        if (confirmed)
         {
-            std::cout << "\nReceived sequence: "<< sequence << std::endl;
-
-            Pa_Sleep(1000);
-
-            player.playSequence(sequence, encoder);
+            std::cout << "Received DD from Pico!" << std::endl;
         }
+        else
+        {
+            std::cout << "No DD received from Pico!" << std::endl;
+        }
+    }
+
+    // --------------------------------
+    // 4. Handshake gennemført
+    // --------------------------------
+
+    std::cout << "\nHANDSHAKE SUCCESSFUL!" << std::endl;
+
+    Pa_Sleep(300);
+
+    // --------------------------------
+    // 5. Send koordinater
+    // --------------------------------
+
+    std::cout << "\nSending coordinates..." << std::endl;
+
+    // A starter optagelsen på Pico
+    // B afslutter optagelsen på Pico
+
+    std::string framedSequence =
+        "A" + encodedData + "B";
+
+    player.playSequence(framedSequence, encoder);
+
+    std::cout << "Coordinates sent!" << std::endl;
+
+    // --------------------------------
+    // 6. Vent på Picoens modtagne data
+    // --------------------------------
+
+    std::cout << "\nWaiting for received sequence..." << std::endl;
+
+    std::string receivedSequence;
+
+    auto deadline =
+        std::chrono::steady_clock::now() +
+        std::chrono::seconds(30);
+
+    bool received = false;
+
+    while (std::chrono::steady_clock::now() < deadline)
+    {
+        if (pico.readSequence(receivedSequence))
+        {
+            received = true;
+            break;
+        }
+    }
+
+    if (received)
+    {
+        std::cout << "\nPico received: "
+                  << receivedSequence << std::endl;
+
+        if (receivedSequence == encodedData)
+        {
+            std::cout << "COORDINATES SUCCESSFULLY RECEIVED!"
+                      << std::endl;
+        }
+        else
+        {
+            std::cout << "WARNING: Received data differs from sent data."
+                      << std::endl;
+        }
+    }
+    else
+    {
+        std::cout << "No coordinate sequence received from Pico."
+                  << std::endl;
     }
 
     return 0;

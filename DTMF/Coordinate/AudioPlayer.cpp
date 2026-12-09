@@ -69,7 +69,7 @@ void AudioPlayer::playSequence(const std::string& data, const DTMFEncoder& encod
 
         playTone(frequencies.first, frequencies.second);
 
-        Pa_Sleep(100);
+        Pa_Sleep(250);
     }
 }
     
