@@ -3,7 +3,7 @@
 
 #include <iostream>
 #include <chrono>
-#include <algorithm>
+#include <thread>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -11,7 +11,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <termios.h>
-#include <errno.h>
 #endif
 
 PicoCommunication::PicoCommunication(const std::string& port)
@@ -47,7 +46,8 @@ bool PicoCommunication::connect()
 
     if (serialHandle == INVALID_HANDLE_VALUE)
     {
-        std::cerr << "Could not open Pico COM port! Error: "
+        std::cerr << "Could not open Pico COM port!" << std::endl;
+        std::cerr << "Windows error code: "
                   << GetLastError() << std::endl;
         return false;
     }
@@ -75,9 +75,12 @@ bool PicoCommunication::connect()
     }
 
     COMMTIMEOUTS timeouts = {};
-    timeouts.ReadIntervalTimeout = 40;
-    timeouts.ReadTotalTimeoutConstant = 40;
-    timeouts.ReadTotalTimeoutMultiplier = 10;
+
+    // Læsning skal kunne returnere hurtigt,
+    // også når der ikke er nye bytes.
+    timeouts.ReadIntervalTimeout = MAXDWORD;
+    timeouts.ReadTotalTimeoutConstant = 50;
+    timeouts.ReadTotalTimeoutMultiplier = 0;
 
     if (!SetCommTimeouts(handle, &timeouts))
     {
@@ -135,28 +138,22 @@ bool PicoCommunication::connect()
     return true;
 }
 
-// --------------------------------
+
 // Læs én komplet linje fra Pico
-// --------------------------------
-
-
-bool PicoCommunication::readLine(
-    std::string& line,
-    int timeoutMs)
+bool PicoCommunication::readLine(std::string& line, int timeoutMs)
 {
     if (!connected)
         return false;
 
-    auto deadline =
-        std::chrono::steady_clock::now() +
-        std::chrono::milliseconds(timeoutMs);
+    auto start = std::chrono::steady_clock::now();
 
-    while (std::chrono::steady_clock::now() < deadline)
+    while (true)
     {
-        char c;
-        DWORD bytesRead = 0;
+        char c = '\0';
 
 #ifdef _WIN32
+
+        DWORD bytesRead = 0;
 
         if (!ReadFile(
             static_cast<HANDLE>(serialHandle),
@@ -170,98 +167,120 @@ bool PicoCommunication::readLine(
             return false;
         }
 
-#else
-
-        int result = read(serialHandle, &c, 1);
-
-        if (result < 0)
+        if (bytesRead == 0)
         {
-            if (errno == EINTR)
-                continue;
+            auto now = std::chrono::steady_clock::now();
 
-            return false;
+            if (std::chrono::duration_cast<std::chrono::milliseconds>(
+                now - start).count() >= timeoutMs)
+            {
+                return false;
+            }
+
+            continue;
         }
 
-        bytesRead = static_cast<DWORD>(result);
+#else
+
+        int bytesRead = read(serialHandle, &c, 1);
+
+        if (bytesRead <= 0)
+        {
+            auto now = std::chrono::steady_clock::now();
+
+            if (std::chrono::duration_cast<std::chrono::milliseconds>(
+                now - start).count() >= timeoutMs)
+            {
+                return false;
+            }
+
+            continue;
+        }
 
 #endif
-
-        if (bytesRead == 0)
-            continue;
 
         if (c == '\n')
         {
             line = receiveBuffer;
             receiveBuffer.clear();
-
-            std::cout << "[PICO -> PC] "
-                      << line << std::endl;
-
             return true;
         }
 
         if (c != '\r')
+        {
             receiveBuffer += c;
-    }
+        }
 
-    return false;
+        auto now = std::chrono::steady_clock::now();
+
+        if (std::chrono::duration_cast<std::chrono::milliseconds>(
+            now - start).count() >= timeoutMs)
+        {
+            return false;
+        }
+    }
 }
 
 
-// --------------------------------
-// Vent på modtaget sekvens
-// --------------------------------
-
-
-
+// Vent på en bestemt besked, f.eks. DD
 bool PicoCommunication::waitForMessage(
     const std::string& expected,
     int timeoutMs)
 {
-    auto deadline =
-        std::chrono::steady_clock::now() +
-        std::chrono::milliseconds(timeoutMs);
-
     std::cout << "Looking for message: "
               << expected << std::endl;
 
-    while (std::chrono::steady_clock::now() < deadline)
+    auto start = std::chrono::steady_clock::now();
+
+    while (true)
     {
+        auto now = std::chrono::steady_clock::now();
+
+        int elapsed =
+            std::chrono::duration_cast<std::chrono::milliseconds>(
+                now - start).count();
+
+        if (elapsed >= timeoutMs)
+            return false;
+
         std::string line;
 
         if (readLine(line, 100))
         {
+            std::cout << "[PICO -> PC] "
+                      << line << std::endl;
+
             if (line == expected)
-            {
-                std::cout << "Correct message received!"
-                          << std::endl;
                 return true;
-            }
         }
     }
-
-    std::cout << "Timeout waiting for: "
-              << expected << std::endl;
-
-    return false;
 }
 
 
+// Vent på koordinatsekvensen
 bool PicoCommunication::readSequence(std::string& sequence)
 {
-    std::string line;
-
-    if (!readLine(line, 100))
+    if (!connected)
         return false;
 
-    if (line.rfind("SEQ:", 0) == 0)
+    while (true)
     {
-        sequence = line.substr(4);
-        return true;
-    }
+        std::string line;
 
-    return false;
+        if (!readLine(line, 1000))
+            return false;
+
+        std::cout << "[PICO -> PC] "
+                  << line << std::endl;
+
+        if (line.rfind("SEQ:", 0) == 0)
+        {
+            sequence = line.substr(4);
+            return true;
+        }
+    }
 }
+
 
 void PicoCommunication::disconnect()
 {
@@ -286,6 +305,7 @@ void PicoCommunication::disconnect()
     connected = false;
     receiveBuffer.clear();
 }
+
 
 bool PicoCommunication::isConnected() const
 {

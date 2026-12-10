@@ -1,6 +1,5 @@
 
-#ifndef PICOCOMMUNICATION_H
-#define PICOCOMMUNICATION_H
+#pragma once
 
 #include <string>
 
@@ -8,8 +7,9 @@ class PicoCommunication
 {
 private:
     std::string portName;
-    std::string receiveBuffer;
     bool connected;
+
+    std::string receiveBuffer;
 
 #ifdef _WIN32
     void* serialHandle;
@@ -17,21 +17,16 @@ private:
     int serialHandle;
 #endif
 
-    bool readLine(std::string& line, int timeoutMs);
-
 public:
-    PicoCommunication(const std::string& port = "COM12");
+    PicoCommunication(const std::string& port);
     ~PicoCommunication();
 
     bool connect();
-
-    bool waitForMessage(const std::string& expected, int timeoutMs);
-
-    bool readSequence(std::string& sequence);
-
     void disconnect();
+
+    bool readLine(std::string& line, int timeoutMs);
+    bool waitForMessage(const std::string& expected, int timeoutMs);
+    bool readSequence(std::string& sequence);
 
     bool isConnected() const;
 };
-
-#endif

@@ -108,8 +108,8 @@ void AudioPlayer::playTone(int lowFreq, int highFreq)
     }
     else
     {
-        std::cout << "Tone successfully written to audio output."
-                  << std::endl;
+        //std::cout << "Tone successfully written to audio output."
+       //           << std::endl;
     }
 }
 
@@ -123,7 +123,7 @@ void AudioPlayer::playSequence(const std::string& data, const DTMFEncoder& encod
 
         playTone(frequencies.first, frequencies.second);
 
-        Pa_Sleep(150);
+        Pa_Sleep(100);
     }
 }
     

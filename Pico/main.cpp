@@ -26,62 +26,51 @@ int main()
     {
         char key = receiver.readKey();
 
-        if (!handshakeConfirmed)
+        if (key == '\0')
+            continue;
+
+        // Håndter D-toner, også efter handshake
+        if (key == 'D' && !receiver.isSequenceComplete())
         {
-            // Behandl kun nye tastetryk
-            if (key != '\0')
+            uint32_t now =
+                to_ms_since_boot(get_absolute_time());
+
+            if (dCount == 0 || (now - lastDTime) > 1500)
             {
-                printf("Received key: %c\n", key);
-                fflush(stdout);
-
-                if (key == 'D')
-                {
-                    uint32_t now =
-                        to_ms_since_boot(get_absolute_time());
-
-                    // Nulstil kun hvis der er gået mere end 1,5 sekund
-                    if (dCount == 0 || (now - lastDTime) > 1500)
-                    {
-                        dCount = 1;
-                    }
-                    else
-                    {
-                        dCount++;
-                    }
-
-                    lastDTime = now;
-
-                    printf("D count: %d\n", dCount);
-                    fflush(stdout);
-
-                    if (dCount >= 2)
-                    {
-                        handshakeConfirmed = true;
-
-                        printf("DD\n");
-                        fflush(stdout);
-
-                        printf("Handshake confirmed!\n");
-                        printf("Waiting for coordinates...\n");
-                        fflush(stdout);
-                    }
-                }
-                else
-                {
-                    // En anden tast nulstiller håndtrykket
-                    dCount = 0;
-                }
+                dCount = 1;
+            }
+            else
+            {
+                dCount++;
             }
 
-            // Stilhed ('\0') gør ingenting
+            lastDTime = now;
+
+            printf("D count: %d\n", dCount);
+            fflush(stdout);
+
+            if (dCount >= 2)
+            {
+                handshakeConfirmed = true;
+
+                printf("DD\n");
+                printf("Handshake confirmed!\n");
+                fflush(stdout);
+
+                dCount = 0;
+            }
+
             continue;
         }
 
-        if (key != '\0')
-        {
-            printf("KEY:%c\n", key);
-            fflush(stdout);
-        }
+        // Andre taster nulstiller D-tælleren
+        dCount = 0;
+
+        if (!handshakeConfirmed)
+            continue;
+
+        printf("KEY:%c\n", key);
+        fflush(stdout);
 
         if (receiver.isSequenceComplete())
         {

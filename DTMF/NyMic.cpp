@@ -7,7 +7,7 @@ int main()
     DTMFDecoder decoder;
 
     // Vis tilgængelige mikrofoner
-    decoder.listInputDevices();
+    //decoder.listInputDevices();
 
     // Brug standardmikrofonen
     if (!decoder.initialize())
