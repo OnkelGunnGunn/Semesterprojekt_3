@@ -24,6 +24,7 @@ DTMFReceiver::~DTMFReceiver()
 bool DTMFReceiver::initialize()
 {
     PaError err = Pa_Initialize();
+    
 
     if (err != paNoError)
     {
@@ -356,3 +357,62 @@ std::string DTMFReceiver::listenForCoordinates()
     return receivedData;
 }
 
+void DTMFReceiver::monitorDTMF()
+{
+    std::vector<float> samples(N);
+    char lastDigit = '\0';
+
+    std::cout << "\nListening for DTMF tones...\n" << std::endl;
+
+    while (true)
+    {
+        PaError err = Pa_ReadStream(
+            stream,
+            samples.data(),
+            N
+        );
+
+        if (err != paNoError)
+            continue;
+
+        char digit = detectDigit(samples);
+
+        if (digit != '\0' && digit != lastDigit)
+        {
+            std::cout << "Detected DTMF: "
+                      << digit << std::endl;
+        }
+
+        lastDigit = digit;
+    }
+}
+
+
+int DTMFReceiver::listenForChecksum()
+{
+    std::string received;
+
+    std::cout << "Waiting for checksum..." << std::endl;
+
+    // Receive checksum until B
+    while (true)
+    {
+        char digit = listenForDigit();
+
+        if (digit == 'B')
+            break;
+
+        if (digit < '0' || digit > '9')
+            return -1;
+
+        received += digit;
+
+        if (received.length() >= 2)
+            break;
+    }
+
+    if (received.empty())
+        return -1;
+
+    return std::stoi(received);
+}

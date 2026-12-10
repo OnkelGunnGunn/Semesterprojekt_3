@@ -16,6 +16,7 @@ int main()
         std::cerr << "Microphone initialization failed!" << std::endl;
         return 1;
     }
+    receiver.monitorDTMF();
 
     std::cout << "Robot started and listening..." << std::endl;
 

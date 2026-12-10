@@ -35,6 +35,8 @@ private:
     char detectDigit(const std::vector<float>& samples);
 
 public:
+    int listenForChecksum();
+    void monitorDTMF();
     DTMFReceiver();
     ~DTMFReceiver();
     void listenForHandshake();
