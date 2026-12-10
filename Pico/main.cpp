@@ -26,51 +26,56 @@ int main()
     {
         char key = receiver.readKey();
 
-        // --------------------------------
-        // 1. Vent på handshake DD
-        // --------------------------------
-
         if (!handshakeConfirmed)
         {
-            if (key == 'D')
+            // Behandl kun nye tastetryk
+            if (key != '\0')
             {
-                uint32_t now = to_ms_since_boot(get_absolute_time());
+                printf("Received key: %c\n", key);
+                fflush(stdout);
 
-                // D-tonerne skal komme inden for 1,5 sekund
-                if (dCount == 0 || (now - lastDTime) <= 1500)
+                if (key == 'D')
                 {
-                    dCount++;
+                    uint32_t now =
+                        to_ms_since_boot(get_absolute_time());
+
+                    // Nulstil kun hvis der er gået mere end 1,5 sekund
+                    if (dCount == 0 || (now - lastDTime) > 1500)
+                    {
+                        dCount = 1;
+                    }
+                    else
+                    {
+                        dCount++;
+                    }
+
+                    lastDTime = now;
+
+                    printf("D count: %d\n", dCount);
+                    fflush(stdout);
+
+                    if (dCount >= 2)
+                    {
+                        handshakeConfirmed = true;
+
+                        printf("DD\n");
+                        fflush(stdout);
+
+                        printf("Handshake confirmed!\n");
+                        printf("Waiting for coordinates...\n");
+                        fflush(stdout);
+                    }
                 }
                 else
                 {
-                    dCount = 1;
-                }
-
-                lastDTime = now;
-
-                if (dCount >= 2)
-                {
-                    handshakeConfirmed = true;
-
-                    printf("DD\n");
-                    fflush(stdout);
-
-                    printf("Handshake confirmed!\n");
-                    printf("Waiting for coordinates...\n");
-                    fflush(stdout);
+                    // En anden tast nulstiller håndtrykket
+                    dCount = 0;
                 }
             }
-            else if (key != '\0')
-            {
-                dCount = 0;
-            }
 
+            // Stilhed ('\0') gør ingenting
             continue;
         }
-
-        // --------------------------------
-        // 2. Modtag koordinatsekvens
-        // --------------------------------
 
         if (key != '\0')
         {
@@ -78,17 +83,12 @@ int main()
             fflush(stdout);
         }
 
-        // --------------------------------
-        // 3. Sekvensen er afsluttet
-        // --------------------------------
-
         if (receiver.isSequenceComplete())
         {
             printf("SEQUENCE COMPLETE!\n");
             printf("SEQ:%s\n", receiver.getReceivedSequence());
             printf("SEQ Length: %d\n",
                    strlen(receiver.getReceivedSequence()));
-
             fflush(stdout);
 
             receiver.clearSequence();
