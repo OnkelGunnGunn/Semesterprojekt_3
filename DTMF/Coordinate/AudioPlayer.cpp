@@ -23,9 +23,28 @@ AudioPlayer::~AudioPlayer()
 
 void AudioPlayer::initialize()
 {
-    Pa_Initialize();
+    PaError error = Pa_Initialize();
 
-    Pa_OpenDefaultStream(
+    if (error != paNoError)
+    {
+        std::cerr << "PortAudio initialization failed: "
+                  << Pa_GetErrorText(error) << std::endl;
+        return;
+    }
+
+    PaDeviceIndex outputDevice = Pa_GetDefaultOutputDevice();
+
+    if (outputDevice == paNoDevice)
+    {
+        std::cerr << "No audio output device found!" << std::endl;
+        return;
+    }
+
+    const PaDeviceInfo* info = Pa_GetDeviceInfo(outputDevice);
+
+    std::cout << "Using speaker: " << info->name << std::endl;
+
+    error = Pa_OpenDefaultStream(
         &stream,
         0,
         1,
@@ -36,13 +55,38 @@ void AudioPlayer::initialize()
         nullptr
     );
 
-    Pa_StartStream(stream);
+    if (error != paNoError)
+    {
+        std::cerr << "Could not open speaker: "
+                  << Pa_GetErrorText(error) << std::endl;
+        stream = nullptr;
+        return;
+    }
+
+    error = Pa_StartStream(stream);
+
+    if (error != paNoError)
+    {
+        std::cerr << "Could not start speaker: "
+                  << Pa_GetErrorText(error) << std::endl;
+
+        Pa_CloseStream(stream);
+        stream = nullptr;
+        return;
+    }
+
+    std::cout << "Audio output ready!" << std::endl;
 }
 
 void AudioPlayer::playTone(int lowFreq, int highFreq)
 {
-    const int N = SAMPLE_RATE * DURATION;
+    if (stream == nullptr)
+    {
+        std::cerr << "ERROR: Audio stream is not initialized!" << std::endl;
+        return;
+    }
 
+    const int N = SAMPLE_RATE * DURATION;
     std::vector<float> signal(N);
 
     for (int n = 0; n < N; n++)
@@ -55,9 +99,19 @@ void AudioPlayer::playTone(int lowFreq, int highFreq)
         signal[n] = (low + high) * AMPLITUDE;
     }
 
-    Pa_WriteStream(stream, signal.data(), N);
-}
+    PaError err = Pa_WriteStream(stream, signal.data(), N);
 
+    if (err != paNoError)
+    {
+        std::cerr << "Audio playback error: "
+                  << Pa_GetErrorText(err) << std::endl;
+    }
+    else
+    {
+        std::cout << "Tone successfully written to audio output."
+                  << std::endl;
+    }
+}
 
 void AudioPlayer::playSequence(const std::string& data, const DTMFEncoder& encoder)
 {
@@ -69,7 +123,7 @@ void AudioPlayer::playSequence(const std::string& data, const DTMFEncoder& encod
 
         playTone(frequencies.first, frequencies.second);
 
-        Pa_Sleep(250);
+        Pa_Sleep(100);
     }
 }
     

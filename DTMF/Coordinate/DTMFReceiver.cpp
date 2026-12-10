@@ -21,89 +21,84 @@ DTMFReceiver::~DTMFReceiver()
     Pa_Terminate();
 }
 
-bool DTMFReceiver::initialize()
+bool DTMFReceiver::initialize(int deviceIndex)
 {
-    PaError err = Pa_Initialize();
-    
+    PaError error = Pa_Initialize();
 
-    if (err != paNoError)
+    if (error != paNoError)
     {
-        std::cout << "PortAudio error: "
-                  << Pa_GetErrorText(err) << std::endl;
+        std::cerr << "PortAudio initialization failed: "
+                  << Pa_GetErrorText(error) << std::endl;
         return false;
     }
 
-    PaDeviceIndex device = Pa_GetDefaultInputDevice();
-
-    if (device == paNoDevice)
+    if (deviceIndex < 0)
     {
-        std::cout << "No microphone found!" << std::endl;
+        deviceIndex = Pa_GetDefaultInputDevice();
+    }
+
+    if (deviceIndex == paNoDevice)
+    {
+        std::cerr << "No microphone found!" << std::endl;
         return false;
     }
 
-    const PaDeviceInfo* info = Pa_GetDeviceInfo(device);
+    const PaDeviceInfo* deviceInfo =
+        Pa_GetDeviceInfo(deviceIndex);
 
-    std::cout << "Microphone: " << info->name << std::endl;
-    std::cout << "Default sample rate: "
-              << info->defaultSampleRate << std::endl;
+    if (deviceInfo == nullptr ||
+        deviceInfo->maxInputChannels < 1)
+    {
+        std::cerr << "Invalid microphone device!" << std::endl;
+        return false;
+    }
 
-    err = Pa_IsFormatSupported(
-        nullptr,
-        nullptr,
-        SAMPLE_RATE
-    );
+    std::cout << "Using microphone: "
+              << deviceInfo->name << std::endl;
 
-    // Check format using the actual input device
-    PaStreamParameters inputParameters;
-    inputParameters.device = device;
+    PaStreamParameters inputParameters{};
+
+    inputParameters.device = deviceIndex;
     inputParameters.channelCount = 1;
     inputParameters.sampleFormat = paFloat32;
-    inputParameters.suggestedLatency = info->defaultLowInputLatency;
+    inputParameters.suggestedLatency =
+        deviceInfo->defaultLowInputLatency;
     inputParameters.hostApiSpecificStreamInfo = nullptr;
 
-    err = Pa_IsFormatSupported(
-        &inputParameters,
-        nullptr,
-        SAMPLE_RATE
-    );
-
-    if (err != paFormatIsSupported)
-    {
-        std::cout << "8000 Hz is not supported: "
-                  << Pa_GetErrorText(err) << std::endl;
-        return false;
-    }
-
-    err = Pa_OpenStream(
+    error = Pa_OpenStream(
         &stream,
         &inputParameters,
         nullptr,
         SAMPLE_RATE,
         N,
-        paNoFlag,
+        paClipOff,
         nullptr,
         nullptr
     );
 
-    if (err != paNoError)
+    if (error != paNoError)
     {
-        std::cout << "Could not open microphone: "
-                  << Pa_GetErrorText(err) << std::endl;
+        std::cerr << "Could not open microphone: "
+                  << Pa_GetErrorText(error) << std::endl;
+        stream = nullptr;
         return false;
     }
 
-    err = Pa_StartStream(stream);
+    error = Pa_StartStream(stream);
 
-    if (err != paNoError)
-    {
-        std::cout << "Could not start microphone: "
-                  << Pa_GetErrorText(err) << std::endl;
-        return false;
-    }
+if (error != paNoError)
+{
+    std::cerr << "Could not start microphone: "
+              << Pa_GetErrorText(error) << std::endl;
+    return false;
+}
 
-    std::cout << "Microphone ready!" << std::endl;
+// Initialize speaker output
+audioPlayer.initialize();
 
-    return true;
+std::cout << "DTMF microphone ready!" << std::endl;
+
+return true;
 }
 
 
@@ -196,6 +191,12 @@ char DTMFReceiver::listenForDigit()
 {
     std::vector<float> samples(N);
 
+    // Vent på at den forrige tone slipper
+    waitForSilence();
+
+    int detectionCount = 0;
+    char detectedDigit = '\0';
+
     while (true)
     {
         PaError err = Pa_ReadStream(
@@ -209,26 +210,50 @@ char DTMFReceiver::listenForDigit()
 
         char digit = detectDigit(samples);
 
-        if (digit != '\0')
+        if (digit != '\0' && digit == detectedDigit)
         {
-            std::cout << "Received: " << digit << std::endl;
+            detectionCount++;
+        }
+        else if (digit != '\0')
+        {
+            detectedDigit = digit;
+            detectionCount = 1;
+        }
+        else
+        {
+            detectedDigit = '\0';
+            detectionCount = 0;
+        }
+
+        // Kræv to ens målinger før accept
+        if (detectionCount >= 2)
+        {
+            std::cout << "Received: " << detectedDigit << std::endl;
 
             waitForSilence();
 
-            return digit;
+            return detectedDigit;
         }
     }
 }
-
 
 // Wait until tone stops
 void DTMFReceiver::waitForSilence()
 {
     std::vector<float> samples(N);
 
-    while (true)
+    int silenceCounter = 0;
+
+    while (silenceCounter < 3)
     {
-        Pa_ReadStream(stream, samples.data(), N);
+        PaError err = Pa_ReadStream(
+            stream,
+            samples.data(),
+            N
+        );
+
+        if (err != paNoError)
+            continue;
 
         double rms = 0;
 
@@ -238,7 +263,9 @@ void DTMFReceiver::waitForSilence()
         rms = sqrt(rms / N);
 
         if (rms < 0.01)
-            break;
+            silenceCounter++;
+        else
+            silenceCounter = 0;
     }
 }
 
@@ -260,7 +287,7 @@ void DTMFReceiver::listenForHandshake()
         if (received == "DD")
         {
             std::cout << "DD received!" << std::endl;
-
+            Pa_Sleep(500);
             DTMFEncoder encoder;
             audioPlayer.playSequence("DD", encoder);
 
@@ -415,4 +442,26 @@ int DTMFReceiver::listenForChecksum()
         return -1;
 
     return std::stoi(received);
+}
+
+void DTMFReceiver::listInputDevices()
+{
+    Pa_Initialize();
+
+    int count = Pa_GetDeviceCount();
+
+    std::cout << "\nAvailable microphones:\n";
+
+    for (int i = 0; i < count; i++)
+    {
+        const PaDeviceInfo* info = Pa_GetDeviceInfo(i);
+
+        if (info && info->maxInputChannels > 0)
+        {
+            std::cout << i << ": "
+                      << info->name << std::endl;
+        }
+    }
+
+    std::cout << std::endl;
 }

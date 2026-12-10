@@ -3,10 +3,10 @@
 #define DTMFRECEIVER_H
 
 #include <string>
-#include <iostream>
-#include "AudioPlayer.h"
-#include <portaudio.h>
 #include <vector>
+#include <iostream>
+#include <portaudio.h>
+#include "AudioPlayer.h"
 
 class DTMFReceiver
 {
@@ -14,7 +14,7 @@ private:
     PaStream* stream;
     AudioPlayer audioPlayer;
 
-    static constexpr int SAMPLE_RATE = 8000;
+    static constexpr int SAMPLE_RATE = 44100;
     static constexpr int N = 410;
 
     const double dtmf_freqs[8] = {
@@ -29,21 +29,29 @@ private:
         {'*', '0', '#', 'D'}
     };
 
-    double goertzel(const std::vector<float>& samples,
-                    double frequency);
+    double goertzel(
+        const std::vector<float>& samples,
+        double frequency);
 
-    char detectDigit(const std::vector<float>& samples);
+    char detectDigit(
+        const std::vector<float>& samples);
 
 public:
-    int listenForChecksum();
-    void monitorDTMF();
     DTMFReceiver();
     ~DTMFReceiver();
-    void listenForHandshake();
-    bool initialize();
+    void listInputDevices();
+
+    bool initialize(int deviceIndex);
+
     char listenForDigit();
+    int listenForChecksum();
+
     void waitForSilence();
-    bool waitForDDConfirmation(int timeoutSeconds);    
+    void listenForHandshake();
+    void monitorDTMF();
+
+    bool waitForDDConfirmation(int timeoutSeconds);
+
     std::string listenForCoordinates();
 };
 

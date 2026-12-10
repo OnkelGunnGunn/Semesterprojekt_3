@@ -1,8 +1,9 @@
 
 #include "CommunicationProtocol.h"
 #include "DTMFReceiver.h"
+#include <iostream>
 
-
+// Calculate checksum
 int CommunicationProtocol::calculateChecksum(
     const std::string& data) const
 {
@@ -35,8 +36,10 @@ int CommunicationProtocol::calculateChecksum(
     return sum % 99;
 }
 
-
-bool CommunicationProtocol::verifyChecksum(const std::string& data, int receivedChecksum) const
+// Verify checksum
+bool CommunicationProtocol::verifyChecksum(
+    const std::string& data,
+    int receivedChecksum) const
 {
     int calculated = calculateChecksum(data);
 
@@ -46,6 +49,7 @@ bool CommunicationProtocol::verifyChecksum(const std::string& data, int received
     return calculated == receivedChecksum;
 }
 
+// Calculate checksum and compare with robot's response
 bool CommunicationProtocol::verifyRobotChecksum(
     const std::string& data,
     DTMFReceiver& receiver)
@@ -53,21 +57,31 @@ bool CommunicationProtocol::verifyRobotChecksum(
     int expectedChecksum = calculateChecksum(data);
 
     if (expectedChecksum == -1)
-        return false;
-
-    std::string response = receiver.listenForChecksum();
-
-    try
     {
-        int robotChecksum = std::stoi(response);
-        return expectedChecksum == robotChecksum;
-    }
-    catch (...)
-    {
+        std::cout << "Invalid data!" << std::endl;
         return false;
     }
+
+    std::cout << "Expected checksum: "
+              << expectedChecksum << std::endl;
+
+    int robotChecksum = receiver.listenForChecksum();
+
+    if (robotChecksum == -1)
+    {
+        std::cout << "Could not receive checksum!" << std::endl;
+        return false;
+    }
+
+    std::cout << "Robot checksum: "
+              << robotChecksum << std::endl;
+
+    return expectedChecksum == robotChecksum;
 }
-void CommunicationProtocol::sendChecksum(const std::string& data)
+
+// Send checksum through DTMF
+void CommunicationProtocol::sendChecksum(
+    const std::string& data)
 {
     int checksum = calculateChecksum(data);
 
@@ -79,11 +93,12 @@ void CommunicationProtocol::sendChecksum(const std::string& data)
 
     std::string checksumString = std::to_string(checksum);
 
-    // Ensure checksum always contains two digits
+    // Always send two digits
     if (checksumString.length() < 2)
         checksumString = "0" + checksumString;
 
-    std::cout << "Sending checksum: " << checksumString << std::endl;
+    std::cout << "Sending checksum: "
+              << checksumString << std::endl;
 
     audioPlayer.playSequence(checksumString, encoder);
 }

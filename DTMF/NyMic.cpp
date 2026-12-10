@@ -1,33 +1,44 @@
-
 #include <iostream>
-#include "Coordinate/DTMFDecoder.h"
+#include <string>
+
+#include "DTMFReceiver.h"
+#include "CommunicationProtocol.h"
 
 int main()
 {
-    DTMFDecoder decoder;
+    DTMFReceiver receiver;
+    CommunicationProtocol protocol;
 
-    // Vis tilgængelige mikrofoner
-    //decoder.listInputDevices();
-
-    // Brug standardmikrofonen
-    if (!decoder.initialize(1))
+    if (!receiver.initialize(7))
     {
-        std::cerr << "Microphone initialization failed!"
-                  << std::endl;
+        std::cerr << "Microphone initialization failed!" << std::endl;
         return 1;
     }
 
-    std::cout << "\nListening for DTMF tones...\n";
+    std::cout << "Robot started and listening..." << std::endl;
 
     while (true)
     {
-        char key = decoder.readKey();
+        // 1. Wait for DD and send DD confirmation
+        std::cout << "\nWaiting for handshake DD..." << std::endl;
 
-        if (key != '\0')
-        {
-            std::cout << "Detected key: "
-                      << key << std::endl;
-        }
+        receiver.listenForHandshake();
+
+        std::cout << "Handshake completed!" << std::endl;
+
+        // 2. Receive coordinates
+        std::string receivedData = receiver.listenForCoordinates();
+
+        std::cout << "Received data: "
+                  << receivedData << std::endl;
+
+        // 3. Calculate and send checksum
+        protocol.sendChecksum(receivedData);
+
+        std::cout << "Checksum sent!" << std::endl;
+
+        // 4. Wait for next handshake
+        std::cout << "Waiting for next handshake..." << std::endl;
     }
 
     return 0;

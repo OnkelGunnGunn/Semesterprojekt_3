@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <string>
 
@@ -10,13 +9,11 @@ int main()
     DTMFReceiver receiver;
     CommunicationProtocol protocol;
 
-    // Initialize microphone
-    if (!receiver.initialize())
+    if (!receiver.initialize(7))
     {
         std::cerr << "Microphone initialization failed!" << std::endl;
         return 1;
     }
-    receiver.monitorDTMF();
 
     std::cout << "Robot started and listening..." << std::endl;
 
@@ -29,17 +26,18 @@ int main()
 
         std::cout << "Handshake completed!" << std::endl;
 
-        // 2. Wait for A and receive coordinates until B
+        // 2. Receive coordinates
         std::string receivedData = receiver.listenForCoordinates();
 
         std::cout << "Received data: "
                   << receivedData << std::endl;
 
-        // 3. Checksum verification
-        // Checksum extraction must match the encoder's format.
-        std::cout << "Coordinate data received." << std::endl;
+        // 3. Calculate and send checksum
+        protocol.sendChecksum(receivedData);
 
-        // 4. Return to waiting for the next DD
+        std::cout << "Checksum sent!" << std::endl;
+
+        // 4. Wait for next handshake
         std::cout << "Waiting for next handshake..." << std::endl;
     }
 

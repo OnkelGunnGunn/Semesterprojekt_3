@@ -13,7 +13,7 @@ private:
 
     const int SAMPLE_RATE = 44100;
     const double AMPLITUDE = 0.7;
-    const double DURATION = 0.15;
+    const double DURATION = 0.1;
 
 public:
     AudioPlayer();
