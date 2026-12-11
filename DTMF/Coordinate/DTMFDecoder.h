@@ -33,7 +33,7 @@ private:
     PaStream* stream;
 
     float samples[N];
-
+    int silenceCount;
     char candidateKey;
     char previousKey;
     int candidateCount;

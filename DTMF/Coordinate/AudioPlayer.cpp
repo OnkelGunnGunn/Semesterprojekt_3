@@ -1,5 +1,6 @@
 
 #include "AudioPlayer.h"
+
 #include <iostream>
 #include <cmath>
 
@@ -16,6 +17,7 @@ AudioPlayer::~AudioPlayer()
     {
         Pa_StopStream(stream);
         Pa_CloseStream(stream);
+        stream = nullptr;
     }
 
     Pa_Terminate();
@@ -50,7 +52,7 @@ void AudioPlayer::initialize()
         1,
         paFloat32,
         SAMPLE_RATE,
-        256,
+        paFramesPerBufferUnspecified,
         nullptr,
         nullptr
     );
@@ -78,6 +80,8 @@ void AudioPlayer::initialize()
     std::cout << "Audio output ready!" << std::endl;
 }
 
+
+
 void AudioPlayer::playTone(int lowFreq, int highFreq)
 {
     if (stream == nullptr)
@@ -86,9 +90,23 @@ void AudioPlayer::playTone(int lowFreq, int highFreq)
         return;
     }
 
+    // Start streamen igen, hvis den er stoppet.
+    if (Pa_IsStreamStopped(stream) == 1)
+    {
+        PaError err = Pa_StartStream(stream);
+
+        if (err != paNoError)
+        {
+            std::cerr << "Could not start audio stream: "
+                      << Pa_GetErrorText(err) << std::endl;
+            return;
+        }
+    }
+
     const int N = SAMPLE_RATE * DURATION;
     std::vector<float> signal(N);
 
+    // Generate DTMF signal
     for (int n = 0; n < N; n++)
     {
         double t = static_cast<double>(n) / SAMPLE_RATE;
@@ -99,9 +117,10 @@ void AudioPlayer::playTone(int lowFreq, int highFreq)
         signal[n] = (low + high) * AMPLITUDE;
     }
 
+    // Play complete tone in one write.
     PaError err = Pa_WriteStream(stream, signal.data(), N);
 
-    if (err != paNoError)
+    if (err != paNoError && err != paOutputUnderflowed)
     {
         std::cerr << "Audio playback error: "
                   << Pa_GetErrorText(err) << std::endl;
@@ -111,9 +130,22 @@ void AudioPlayer::playTone(int lowFreq, int highFreq)
         //std::cout << "Tone successfully written to audio output."
        //           << std::endl;
     }
+
+    // Stop stream and let pending audio finish.
+    err = Pa_StopStream(stream);
+
+    if (err != paNoError)
+    {
+        std::cerr << "Could not stop audio stream: "
+                  << Pa_GetErrorText(err) << std::endl;
+    }
 }
 
-void AudioPlayer::playSequence(const std::string& data, const DTMFEncoder& encoder)
+
+
+void AudioPlayer::playSequence(
+    const std::string& data,
+    const DTMFEncoder& encoder)
 {
     for (char c : data)
     {
@@ -123,7 +155,6 @@ void AudioPlayer::playSequence(const std::string& data, const DTMFEncoder& encod
 
         playTone(frequencies.first, frequencies.second);
 
-        Pa_Sleep(100);
+        Pa_Sleep(50);
     }
 }
-    

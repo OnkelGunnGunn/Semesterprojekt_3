@@ -60,6 +60,7 @@ bool DTMFDecoder::initialize(int deviceIndex)
     if (deviceIndex == paNoDevice)
     {
         std::cerr << "No microphone found!" << std::endl;
+        Pa_Terminate();
         return false;
     }
 
@@ -70,11 +71,9 @@ bool DTMFDecoder::initialize(int deviceIndex)
         deviceInfo->maxInputChannels < 1)
     {
         std::cerr << "Invalid microphone device!" << std::endl;
+        Pa_Terminate();
         return false;
     }
-
-    std::cout << "Using microphone: "
-              << deviceInfo->name << std::endl;
 
     PaStreamParameters inputParameters{};
 
@@ -100,7 +99,9 @@ bool DTMFDecoder::initialize(int deviceIndex)
     {
         std::cerr << "Could not open microphone: "
                   << Pa_GetErrorText(error) << std::endl;
+
         stream = nullptr;
+        Pa_Terminate();
         return false;
     }
 
@@ -110,13 +111,12 @@ bool DTMFDecoder::initialize(int deviceIndex)
     {
         std::cerr << "Could not start microphone: "
                   << Pa_GetErrorText(error) << std::endl;
+
         close();
         return false;
     }
 
     initialized = true;
-
-    std::cout << "DTMF microphone ready!" << std::endl;
 
     return true;
 }
@@ -145,6 +145,8 @@ void DTMFDecoder::listInputDevices()
     }
 
     std::cout << std::endl;
+
+    Pa_Terminate();
 }
 
 // --------------------------------
@@ -225,8 +227,10 @@ char DTMFDecoder::detectDTMF()
 
     double rms = sqrt(energy / N);
 
-    if (rms < 0.003)
+    if (rms < 0.05)
+    {
         return '\0';
+    }
 
     // Hann window
     for (int i = 0; i < N; i++)
@@ -253,17 +257,25 @@ char DTMFDecoder::detectDTMF()
     for (int i = 0; i < 4; i++)
     {
         if (i != row)
+        {
             secondRow = std::max(secondRow, powers[i]);
+        }
 
         if (i != col - 4)
+        {
             secondCol = std::max(secondCol, powers[i + 4]);
+        }
     }
 
     if (powers[row] < secondRow * 2.0)
+    {
         return '\0';
+    }
 
     if (powers[col] < secondCol * 2.0)
+    {
         return '\0';
+    }
 
     double threshold =
         N * N * rms * rms * 0.015;
@@ -284,13 +296,11 @@ char DTMFDecoder::detectDTMF()
 char DTMFDecoder::readKey()
 {
     if (!initialized)
+    {
         return '\0';
+    }
 
-    PaError error = Pa_ReadStream(
-        stream,
-        samples,
-        N
-    );
+    PaError error = Pa_ReadStream(stream, samples, N);
 
     if (error != paNoError &&
         error != paInputOverflowed)
@@ -300,6 +310,7 @@ char DTMFDecoder::readKey()
 
     char key = detectDTMF();
 
+    // Ingen gyldig DTMF-tone
     if (key == '\0')
     {
         candidateKey = '\0';
@@ -309,18 +320,19 @@ char DTMFDecoder::readKey()
         return '\0';
     }
 
-    if (key == candidateKey)
-    {
-        candidateCount++;
-    }
-    else
+    // Ny kandidat
+    if (key != candidateKey)
     {
         candidateKey = key;
         candidateCount = 1;
     }
+    else
+    {
+        candidateCount++;
+    }
 
-    if (candidateCount >= 2 &&
-        key != previousKey)
+    // Accepter efter to sammenhængende målinger
+    if (candidateCount >= 2 && key != previousKey)
     {
         previousKey = key;
         return key;
@@ -349,7 +361,7 @@ bool DTMFDecoder::waitForSequence(
 
         if (key != '\0')
         {
-            std::cout << "Detected: "
+            std::cout << "Received: "
                       << key << std::endl;
 
             received += key;
@@ -363,7 +375,9 @@ bool DTMFDecoder::waitForSequence(
             }
 
             if (received == expected)
+            {
                 return true;
+            }
         }
     }
 

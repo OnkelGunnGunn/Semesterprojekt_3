@@ -4,6 +4,7 @@
 #include "DTMFReceiver.h"
 #include "CommunicationProtocol.h"
 
+
 int main()
 {
     DTMFReceiver receiver;
@@ -14,7 +15,14 @@ int main()
         std::cerr << "Microphone initialization failed!" << std::endl;
         return 1;
     }
-
+    /*
+    
+    AudioPlayer audioPlayer;
+    DTMFEncoder encoder;
+    audioPlayer.initialize();
+    audioPlayer.playSequence("ABCD", encoder);
+    Pa_Sleep(5000);
+    */
     std::cout << "Robot started and listening..." << std::endl;
 
     while (true)
