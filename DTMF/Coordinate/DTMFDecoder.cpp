@@ -28,6 +28,7 @@ DTMFDecoder::DTMFDecoder()
       candidateKey('\0'),
       previousKey('\0'),
       candidateCount(0),
+      silenceCount(0),
       initialized(false)
 {
 }
@@ -293,12 +294,13 @@ char DTMFDecoder::detectDTMF()
 // Læs én ny DTMF-tone
 // --------------------------------
 
+
+
+
 char DTMFDecoder::readKey()
 {
     if (!initialized)
-    {
         return '\0';
-    }
 
     PaError error = Pa_ReadStream(stream, samples, N);
 
@@ -310,17 +312,23 @@ char DTMFDecoder::readKey()
 
     char key = detectDTMF();
 
-    // Ingen gyldig DTMF-tone
     if (key == '\0')
     {
         candidateKey = '\0';
         candidateCount = 0;
-        previousKey = '\0';
+
+        silenceCount++;
+
+        if (silenceCount >= 2)
+        {
+            previousKey = '\0';
+        }
 
         return '\0';
     }
 
-    // Ny kandidat
+    silenceCount = 0;
+
     if (key != candidateKey)
     {
         candidateKey = key;
@@ -331,7 +339,6 @@ char DTMFDecoder::readKey()
         candidateCount++;
     }
 
-    // Accepter efter to sammenhængende målinger
     if (candidateCount >= 2 && key != previousKey)
     {
         previousKey = key;
@@ -340,6 +347,9 @@ char DTMFDecoder::readKey()
 
     return '\0';
 }
+
+
+
 
 // --------------------------------
 // Vent på en bestemt sekvens

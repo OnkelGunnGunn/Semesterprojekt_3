@@ -94,6 +94,8 @@ bool CommunicationProtocol::sendChecksum(
 
     std::string checksumString = std::to_string(checksum);
 
+    std::string FinalString = "A";
+    FinalString += checksumString;
     // Always send two digits
     if (checksumString.length() < 2)
     {
@@ -103,7 +105,10 @@ bool CommunicationProtocol::sendChecksum(
     std::cout << "Sending checksum: "
               << checksumString << std::endl;
 
-    receiver.sendSequence(checksumString);
+    FinalString += "B";
+    
+
+    receiver.sendSequence(FinalString);
 
     return true;
 }

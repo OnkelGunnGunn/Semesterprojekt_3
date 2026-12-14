@@ -82,6 +82,7 @@ void AudioPlayer::initialize()
 
 
 
+
 void AudioPlayer::playTone(int lowFreq, int highFreq)
 {
     if (stream == nullptr)
@@ -90,23 +91,9 @@ void AudioPlayer::playTone(int lowFreq, int highFreq)
         return;
     }
 
-    // Start streamen igen, hvis den er stoppet.
-    if (Pa_IsStreamStopped(stream) == 1)
-    {
-        PaError err = Pa_StartStream(stream);
-
-        if (err != paNoError)
-        {
-            std::cerr << "Could not start audio stream: "
-                      << Pa_GetErrorText(err) << std::endl;
-            return;
-        }
-    }
-
     const int N = SAMPLE_RATE * DURATION;
     std::vector<float> signal(N);
 
-    // Generate DTMF signal
     for (int n = 0; n < N; n++)
     {
         double t = static_cast<double>(n) / SAMPLE_RATE;
@@ -117,26 +104,11 @@ void AudioPlayer::playTone(int lowFreq, int highFreq)
         signal[n] = (low + high) * AMPLITUDE;
     }
 
-    // Play complete tone in one write.
     PaError err = Pa_WriteStream(stream, signal.data(), N);
-
-    if (err != paNoError && err != paOutputUnderflowed)
-    {
-        std::cerr << "Audio playback error: "
-                  << Pa_GetErrorText(err) << std::endl;
-    }
-    else
-    {
-        //std::cout << "Tone successfully written to audio output."
-       //           << std::endl;
-    }
-
-    // Stop stream and let pending audio finish.
-    err = Pa_StopStream(stream);
 
     if (err != paNoError)
     {
-        std::cerr << "Could not stop audio stream: "
+        std::cerr << "Audio playback error: "
                   << Pa_GetErrorText(err) << std::endl;
     }
 }
@@ -155,6 +127,6 @@ void AudioPlayer::playSequence(
 
         playTone(frequencies.first, frequencies.second);
 
-        Pa_Sleep(50);
+        Pa_Sleep(80);
     }
 }
