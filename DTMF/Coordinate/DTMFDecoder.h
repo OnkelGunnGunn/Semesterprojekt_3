@@ -27,9 +27,8 @@ public:
     void close();
 
 private:
-    static constexpr int SAMPLE_RATE = 44100;
-    static constexpr int N = 512;
-
+    static constexpr int SAMPLE_RATE = 48000;
+    static constexpr int N = 1024;
     PaStream* stream;
 
     float samples[N];
