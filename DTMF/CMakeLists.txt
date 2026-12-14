@@ -14,6 +14,7 @@ add_executable(DTMF test.cpp
     Communication/PicoCommunication.cpp
     Coordinate/DTMFReceiver.cpp
     Coordinate/DTMFDecoder.cpp
+    Coordinate/CommunicationProtocol.cpp
 )
 
 # Include directories

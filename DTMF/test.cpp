@@ -6,6 +6,7 @@
 #include "Coordinate/Coordinate.h"
 #include "Coordinate/DTMFEncoder.h"
 #include "Coordinate/AudioPlayer.h"
+#include "Coordinate/CommunicationProtocol.h"
 #include "Communication/PicoCommunication.h"
 
 int main()
@@ -13,6 +14,8 @@ int main()
     DTMFEncoder encoder;
     AudioPlayer player;
     PicoCommunication pico("COM12");
+    CommunicationProtocol verify;
+
 
     // --------------------------------
     // 1. Initialisering
@@ -32,14 +35,30 @@ int main()
     // 2. Opret koordinater
     // --------------------------------
 
-    Coordinate position(12.34, 56.78, 67);
+    Coordinate position(12.3334, 56.7878, 67676767);
 
     std::string positionString = position.toString();
 
     std::string encodedData = encoder.encode(positionString);
 
+    std::string originalData = encodedData;
+
+    // Fjerner Start og slut kritirie A og B
+    if (originalData.front() == 'A' &&
+        originalData.back() == 'B')
+    {
+        originalData = originalData.substr(
+            1, originalData.length() - 2
+        );
+    }
+
+    // Beregn checksum ud fra de originale koordinater
+    int expectedChecksum = verify.calculateChecksum(originalData);
+
+
     std::cout << "Coordinates: " << positionString << std::endl;
     std::cout << "Encoded data: " << encodedData << std::endl;
+    std::cout << "Expected checksum: "<< expectedChecksum << std::endl;
 
     // --------------------------------
     // 3. Handshake
@@ -52,6 +71,7 @@ int main()
         std::cout << "\nSending DD to robot..." << std::endl;
 
         // Afspil DD gennem højttalerne
+        Pa_Sleep(500);
         player.playSequence("DD", encoder);
 
         std::cout << "Waiting for robot confirmation..." << std::endl;
@@ -75,7 +95,7 @@ int main()
 
     std::cout << "\nHANDSHAKE SUCCESSFUL!" << std::endl;
 
-    Pa_Sleep(300);
+    Pa_Sleep(800);
 
     // --------------------------------
     // 5. Send koordinater
@@ -83,13 +103,7 @@ int main()
 
     std::cout << "\nSending coordinates..." << std::endl;
 
-    // A starter optagelsen på Pico
-    // B afslutter optagelsen på Pico
-
-    std::string framedSequence =
-        "A" + encodedData + "B";
-
-    player.playSequence(framedSequence, encoder);
+    player.playSequence(encodedData, encoder);
 
     std::cout << "Coordinates sent!" << std::endl;
 
@@ -100,6 +114,7 @@ int main()
     std::cout << "\nWaiting for received sequence..." << std::endl;
 
     std::string receivedSequence;
+    int receivedChecksumInt;
 
     auto deadline =
         std::chrono::steady_clock::now() +
@@ -112,19 +127,21 @@ int main()
         if (pico.readSequence(receivedSequence))
         {
             received = true;
+            receivedChecksumInt = std::stoi(receivedSequence);
             break;
         }
     }
 
     if (received)
     {
-        std::cout << "\nPico received: "
-                  << receivedSequence << std::endl;
+        std::cout << "\nPico received: "<< receivedSequence << std::endl;
 
-        if (receivedSequence == encodedData)
+        if (receivedChecksumInt == expectedChecksum)
         {
-            std::cout << "COORDINATES SUCCESSFULLY RECEIVED!"
-                      << std::endl;
+            std::cout << "COORDINATES SUCCESSFULLY RECEIVED!"<< std::endl;
+            Pa_Sleep(300);
+            player.playSequence("C", encoder);
+        
         }
         else
         {

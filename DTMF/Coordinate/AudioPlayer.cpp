@@ -127,6 +127,6 @@ void AudioPlayer::playSequence(
 
         playTone(frequencies.first, frequencies.second);
 
-        Pa_Sleep(80);
+        Pa_Sleep(200);
     }
 }
