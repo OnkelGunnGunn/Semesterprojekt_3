@@ -133,19 +133,31 @@ std::string DTMFReceiver::listenForCoordinates()
 }
 
 // Modtag checksum.
-int DTMFReceiver::listenForChecksum()
+
+// Send DTMF-sekvens gennem receiverens AudioPlayer.
+void DTMFReceiver::sendSequence(const std::string& data)
+{
+    DTMFEncoder encoder;
+    audioPlayer.playSequence(data, encoder);
+}
+
+// Modtag checksum med timeout.
+int DTMFReceiver::listenForChecksum(int timeoutSeconds)
 {
     std::string received;
 
-    std::cout << "Waiting for checksum..." << std::endl;
+    auto deadline =
+        std::chrono::steady_clock::now() +
+        std::chrono::seconds(timeoutSeconds);
 
-    while (true)
+    while (std::chrono::steady_clock::now() < deadline &&
+           received.length() < 2)
     {
-        char digit = listenForDigit();
+        char digit = decoder.readKey();
 
-        if (digit == 'B')
+        if (digit == '\0')
         {
-            break;
+            continue;
         }
 
         if (digit < '0' || digit > '9')
@@ -154,19 +166,34 @@ int DTMFReceiver::listenForChecksum()
         }
 
         received += digit;
-
-        if (received.length() >= 2)
-        {
-            break;
-        }
     }
 
-    if (received.empty())
+    if (received.length() != 2)
     {
         return -1;
     }
 
     return std::stoi(received);
+}
+
+// Vent på C eller D fra afsenderen.
+char DTMFReceiver::waitForChecksumResponse(int timeoutSeconds)
+{
+    auto deadline =
+        std::chrono::steady_clock::now() +
+        std::chrono::seconds(timeoutSeconds);
+
+    while (std::chrono::steady_clock::now() < deadline)
+    {
+        char key = decoder.readKey();
+
+        if (key == 'C' || key == 'D')
+        {
+            return key;
+        }
+    }
+
+    return '\0';
 }
 
 // Vent på DD-bekræftelse med timeout.

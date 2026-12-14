@@ -1,6 +1,6 @@
 #include <iostream>
 #include <string>
-
+#include "Coordinate.h"
 #include "DTMFReceiver.h"
 #include "CommunicationProtocol.h"
 
@@ -14,5 +14,9 @@ DTMFEncoder encoder;
 
 
 audioPlayer.initialize();
-audioPlayer.playSequence("ABCDABCDABCDABCD123123123123123", encoder);
+Coordinate position(22.1111, 22.2222, 67);
+
+std::string PosToString = position.toString();
+std::string EncodedData = encoder.encode(PosToString);
+audioPlayer.playSequence(EncodedData, encoder);
 }

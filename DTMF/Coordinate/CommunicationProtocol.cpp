@@ -1,6 +1,6 @@
 
 #include "CommunicationProtocol.h"
-#include "DTMFReceiver.h"
+
 #include <iostream>
 
 // Calculate checksum
@@ -65,7 +65,7 @@ bool CommunicationProtocol::verifyRobotChecksum(
     std::cout << "Expected checksum: "
               << expectedChecksum << std::endl;
 
-    int robotChecksum = receiver.listenForChecksum();
+    int robotChecksum = receiver.listenForChecksum(5);
 
     if (robotChecksum == -1)
     {
@@ -79,26 +79,31 @@ bool CommunicationProtocol::verifyRobotChecksum(
     return expectedChecksum == robotChecksum;
 }
 
-// Send checksum through DTMF
-void CommunicationProtocol::sendChecksum(
-    const std::string& data)
+// Calculate and send checksum
+bool CommunicationProtocol::sendChecksum(
+    const std::string& data,
+    DTMFReceiver& receiver)
 {
     int checksum = calculateChecksum(data);
 
     if (checksum == -1)
     {
         std::cout << "Invalid data!" << std::endl;
-        return;
+        return false;
     }
 
     std::string checksumString = std::to_string(checksum);
 
     // Always send two digits
     if (checksumString.length() < 2)
+    {
         checksumString = "0" + checksumString;
+    }
 
     std::cout << "Sending checksum: "
               << checksumString << std::endl;
 
-    audioPlayer.playSequence(checksumString, encoder);
+    receiver.sendSequence(checksumString);
+
+    return true;
 }

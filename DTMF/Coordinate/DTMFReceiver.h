@@ -16,12 +16,15 @@ public:
     DTMFReceiver();
     ~DTMFReceiver();
 
-    void listInputDevices();
-
     bool initialize(int deviceIndex = -1);
 
+    void listInputDevices();
+
     char listenForDigit();
-    int listenForChecksum();
+    int listenForChecksum(int timeoutSeconds = 5);
+    char waitForChecksumResponse(int timeoutSeconds = 5);
+
+    void sendSequence(const std::string& data);
 
     void listenForHandshake();
     void monitorDTMF();
