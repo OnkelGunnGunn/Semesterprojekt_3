@@ -31,10 +31,10 @@ int main()
         // 2. Receive coordinates
         std::string receivedData =
             receiver.listenForCoordinates();
-
+        
         std::cout << "Received data: "
                   << receivedData << std::endl;
-
+        Pa_Sleep(3000);
         // 3. Calculate and send checksum
         bool sent = protocol.sendChecksum(receivedData, receiver);
 
