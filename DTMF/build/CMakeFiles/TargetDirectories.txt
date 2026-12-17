@@ -1,0 +1,3 @@
+C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/build/CMakeFiles/DTMF.dir
+C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/build/CMakeFiles/edit_cache.dir
+C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/build/CMakeFiles/rebuild_cache.dir

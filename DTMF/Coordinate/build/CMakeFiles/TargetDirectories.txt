@@ -1,0 +1,5 @@
+/home/pi/DTMF/Coordinate/build/CMakeFiles/robot_pov.dir
+/home/pi/DTMF/Coordinate/build/CMakeFiles/dtmf_sounds.dir
+/home/pi/DTMF/Coordinate/build/CMakeFiles/palle.dir
+/home/pi/DTMF/Coordinate/build/CMakeFiles/edit_cache.dir
+/home/pi/DTMF/Coordinate/build/CMakeFiles/rebuild_cache.dir
