@@ -23,6 +23,8 @@ int main()
 
     player.initialize();
 
+    //player.playSequence("123456789CCCD#*", encoder);
+
     if (!pico.connect())
     {
         std::cerr << "Could not connect to Pico!" << std::endl;
@@ -35,7 +37,7 @@ int main()
     // 2. Opret koordinater
     // --------------------------------
 
-    Coordinate position(12.3334, 56.7878, 67676767);
+    Coordinate position(1111.2222, 6677.8989, 123456789);
 
     std::string positionString = position.toString();
 
@@ -102,6 +104,10 @@ int main()
     // --------------------------------
 
     std::cout << "\nSending coordinates..." << std::endl;
+
+    player.playSequence("C*", encoder);
+    
+    Pa_Sleep(6000);
 
     player.playSequence(encodedData, encoder);
 
