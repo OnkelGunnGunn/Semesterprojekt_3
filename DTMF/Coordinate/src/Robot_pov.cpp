@@ -1,6 +1,9 @@
 
 #include <iostream>
 #include <string>
+#include <sstream>
+#include <vector>
+
 #include "DTMFDecoder.h"
 #include "DTMFReceiver.h"
 #include "CommunicationProtocol.h"
@@ -12,9 +15,10 @@ int main()
     DTMFReceiver receiver;
     CommunicationProtocol protocol;
     Palle motor;
+
     decode.listInputDevices();
 
-    if (!receiver.initialize(1))
+    if (!receiver.initialize(7))
     {
         std::cerr << "Microphone initialization failed!"
                   << std::endl;
@@ -28,57 +32,37 @@ int main()
         return 1;
     }
 
-    std::cout << "Robot started and listening..." << std::endl;
+    std::cout << "Robot started and listening..."
+              << std::endl;
 
     while (true)
     {
         // 1. Wait for handshake
-        std::cout << "\nWaiting for handshake DD..." << std::endl;
+        std::cout << "\nWaiting for handshake DD..."
+                  << std::endl;
 
         receiver.listenForHandshake();
 
-        std::cout << "Handshake completed!" << std::endl;
-
-        std::cout << "Waiting for motor command (C* up / C# down)..."
+        std::cout << "Handshake completed!"
                   << std::endl;
 
-        while (true)
-        {
-            char first = receiver.listenForDigit();
+        // 2. Receive complete message:
+        // X#Y#ANGLE#ACTION
 
-            if (first != 'C')
-            {
-                continue;
-            }
+        std::cout << "Receiving complete message..."
+                  << std::endl;
 
-            char second = receiver.listenForDigit();
-
-            if (second == '*')
-            {
-                std::cout << "Motor command C* received: moving up."
-                          << std::endl;
-                motor.rotateReverse(5000, 1);
-                break;
-            }
-
-            if (second == '#')
-            {
-                std::cout << "Motor command C# received: moving down."
-                          << std::endl;
-                motor.rotateForward(5000, 1);
-                break;
-            }
-        }
-
-        // 2. Receive coordinates
         std::string receivedData =
             receiver.listenForCoordinates();
 
-        std::cout << "Received data: "
+        std::cout << "Received message: "
                   << receivedData << std::endl;
+
+        // 3. Calculate checksum of the ENTIRE message
         Pa_Sleep(1000);
-        // 3. Calculate and send checksum
-        bool sent = protocol.sendChecksum(receivedData, receiver);
+        bool sent = protocol.sendChecksum(
+            receivedData, receiver
+        );
 
         if (!sent)
         {
@@ -87,28 +71,90 @@ int main()
             continue;
         }
 
-        // 4. Wait for C or D
-        std::cout << "Waiting for checksum confirmation..." << std::endl;
+        // 4. Wait for checksum confirmation
+        std::cout << "Waiting for checksum confirmation..."
+                  << std::endl;
 
         char response = receiver.waitForChecksumResponse(10);
 
-        if (response == 'C')
+        if (response != 'C')
         {
-            std::cout << "Checksum accepted! Data is valid."
+            std::cout << "Checksum not accepted. Restarting handshake..."
                       << std::endl;
-        }
-        else if (response == 'D')
-        {
-            std::cout << "Checksum rejected! Restarting handshake..."
-                      << std::endl;
-        }
-        else
-        {
-            std::cout << "No response received. Restarting handshake..."
-                      << std::endl;
+            continue;
         }
 
-        // Loop starts again and waits for DD
+        std::cout << "Checksum accepted!"
+                  << std::endl;
+
+        // 5. Split message using #
+        std::stringstream ss(receivedData);
+        std::string field;
+        std::vector<std::string> values;
+
+        while (std::getline(ss, field, '#'))
+        {
+            values.push_back(field);
+        }
+
+        if (values.size() != 4)
+        {
+            std::cout << "Invalid message format. "
+                      << "Expected X#Y#ANGLE#ACTION."
+                      << std::endl;
+            continue;
+        }
+
+        // 6. Extract message fields
+        std::string x = values[0];
+        std::string y = values[1];
+        std::string angle = values[2];
+        std::string action = values[3];
+
+        if (action != "11" && action != "99")
+        {
+            std::cout << "Invalid action received."
+                      << std::endl;
+            continue;
+        }
+
+        std::cout << "\nMessage contents:"
+                  << std::endl;
+
+        std::cout << "X: " << x << std::endl;
+        std::cout << "Y: " << y << std::endl;
+        std::cout << "Angle: " << angle << std::endl;
+        std::cout << "Action: " << action << std::endl;
+
+        // 7. Drive robot to received coordinates
+        //
+        // INSERT YOUR NAVIGATION CODE HERE.
+        //
+        // Use x, y and angle as the destination.
+        // Wait until the robot has reached its destination
+        // before continuing.
+
+        std::cout << "Waiting for robot to reach destination..."
+                  << std::endl;
+
+        // 8. Execute stored action AFTER navigation
+        if (action == "11")
+        {
+            std::cout << "Action 11: OPEN"
+                      << std::endl;
+
+            motor.rotateReverse(5000, 1);
+        }
+        else if (action == "99")
+        {
+            std::cout << "Action 99: CLOSE"
+                      << std::endl;
+
+            motor.rotateForward(5000, 1);
+        }
+
+        std::cout << "Message completed."
+                  << std::endl;
     }
 
     return 0;
