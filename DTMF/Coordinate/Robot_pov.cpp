@@ -10,6 +10,12 @@ int main()
     DTMFReceiver receiver;
     CommunicationProtocol protocol;
 
+    DTMFEncoder encoder;
+    AudioPlayer audioPlayer;
+    std::string GYAT ="DD*#ABCD";
+    audioPlayer.initialize();
+    audioPlayer.playSequence(GYAT, encoder);
+
     if (!receiver.initialize(7))
     {
         std::cerr << "Microphone initialization failed!"
