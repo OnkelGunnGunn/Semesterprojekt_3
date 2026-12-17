@@ -37,11 +37,11 @@ int main()
     // 2. Opret koordinater
     // --------------------------------
 
-    Coordinate position(1111.2222, 6677.8989, 123456789);
+    Coordinate message(1111.2222, 6677.8989, 123456789, 11);
 
-    std::string positionString = position.toString();
+    std::string messageString = message.toString();
 
-    std::string encodedData = encoder.encode(positionString);
+    std::string encodedData = encoder.encode(messageString);
 
     std::string originalData = encodedData;
 
@@ -58,7 +58,7 @@ int main()
     int expectedChecksum = verify.calculateChecksum(originalData);
 
 
-    std::cout << "Coordinates: " << positionString << std::endl;
+    std::cout << "Coordinates: " << messageString << std::endl;
     std::cout << "Encoded data: " << encodedData << std::endl;
     std::cout << "Expected checksum: "<< expectedChecksum << std::endl;
 
@@ -105,9 +105,6 @@ int main()
 
     std::cout << "\nSending coordinates..." << std::endl;
 
-    player.playSequence("C*", encoder);
-    
-    Pa_Sleep(6000);
 
     player.playSequence(encodedData, encoder);
 
@@ -145,7 +142,7 @@ int main()
         if (receivedChecksumInt == expectedChecksum)
         {
             std::cout << "COORDINATES SUCCESSFULLY RECEIVED!"<< std::endl;
-            Pa_Sleep(300);
+            Pa_Sleep(500);
             player.playSequence("C", encoder);
         
         }
