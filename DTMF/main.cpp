@@ -16,7 +16,7 @@ int main()
     CommunicationProtocol protocol;
 
     // 1. Create coordinates
-    Coordinate position(22.1111, 22.2222, 67);
+    Coordinate position(81, 22.1111, 22.2222, 67);
 
     std::string PosToString = position.toString();
     std::string EncodedData = encoder.encode(PosToString);

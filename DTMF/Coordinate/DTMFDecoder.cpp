@@ -228,7 +228,7 @@ char DTMFDecoder::detectDTMF()
 
     double rms = sqrt(energy / N);
 
-    if (rms < 0.05)
+    if (rms < 0.08)
     {
         return '\0';
     }

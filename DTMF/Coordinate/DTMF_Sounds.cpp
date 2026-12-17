@@ -14,7 +14,7 @@ DTMFEncoder encoder;
 
 
 audioPlayer.initialize();
-Coordinate position(22.1111, 22.2222, 67);
+Coordinate position(12.3456, 78.9222, 67);
 
 std::string PosToString = position.toString();
 std::string EncodedData = encoder.encode(PosToString);

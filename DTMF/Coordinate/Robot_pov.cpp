@@ -10,6 +10,12 @@ int main()
     DTMFReceiver receiver;
     CommunicationProtocol protocol;
 
+    DTMFEncoder encoder;
+    AudioPlayer audioPlayer;
+    std::string GYAT ="DD*#ABCD";
+    audioPlayer.initialize();
+    audioPlayer.playSequence(GYAT, encoder);
+
     if (!receiver.initialize(7))
     {
         std::cerr << "Microphone initialization failed!"
@@ -31,10 +37,10 @@ int main()
         // 2. Receive coordinates
         std::string receivedData =
             receiver.listenForCoordinates();
-        
+
         std::cout << "Received data: "
                   << receivedData << std::endl;
-        Pa_Sleep(3000);
+        Pa_Sleep(1000);
         // 3. Calculate and send checksum
         bool sent = protocol.sendChecksum(receivedData, receiver);
 
