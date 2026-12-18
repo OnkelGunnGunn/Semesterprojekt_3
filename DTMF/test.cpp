@@ -15,9 +15,12 @@ int main()
     CommunicationProtocol verify;
     DTMFReceiver receiver;
 
+
     // --------------------------------
     // 1. Initialisering
     // --------------------------------
+
+    //receiver.sendSequence("D");
 
     // Device 1 = Mikrofon (USB Audio Device)
     if (!receiver.initialize(1))
@@ -77,7 +80,7 @@ int main()
 
     while (!confirmed)
     {
-        std::cout << "\nSending DD to robot..."
+       std::cout << "\nSending DD to robot..."
                   << std::endl;
 
         std::this_thread::sleep_for(
@@ -91,7 +94,7 @@ int main()
                   << std::endl;
 
         // Modtag DD gennem computerens mikrofon
-        confirmed = receiver.waitForDDConfirmation(5);
+        confirmed = receiver.waitForDDConfirmation(1000);
 
         if (confirmed)
         {
@@ -104,6 +107,7 @@ int main()
                       << std::endl;
         }
     }
+        
 
     std::cout << "\nHANDSHAKE SUCCESSFUL!" << std::endl;
 

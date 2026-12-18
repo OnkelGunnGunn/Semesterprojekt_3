@@ -12,8 +12,8 @@ private:
     PaStream* stream;
 
     const int SAMPLE_RATE = 48000;
-    const double AMPLITUDE = 0.45;
-    const double DURATION = 0.1;
+    const double AMPLITUDE = 0.1;
+    const double DURATION = 0.100;
 
 public:
     AudioPlayer();

@@ -227,9 +227,9 @@ char DTMFDecoder::detectDTMF()
     }
 
     double rms = sqrt(energy / N);
-    std::cout << "Microphone RMS: " << rms << std::endl;
+    //std::cout << "Microphone RMS: " << rms << std::endl;
 
-    if (rms < 0.08)
+    if (rms < 0.0003)
     {
         return '\0';
     }
@@ -252,6 +252,11 @@ char DTMFDecoder::detectDTMF()
 
     int row = strongest(powers, 0);
     int col = strongest(powers, 4);
+
+    /*std::cout << "RMS: " << rms
+          << " | Low: " << frequencies[row]
+          << " Hz | High: " << frequencies[col]
+          << " Hz" << std::endl;*/
 
     double secondRow = 0.0;
     double secondCol = 0.0;
