@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\src\Computer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\src\AudioPlayer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\src\CommunicationProtocol.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\src\Coordinate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\src\DTMFDecoder.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\src\DTMFEncoder.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\src\DTMFReceiver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{5B6B17D8-1445-326D-94D0-D3E9817D83DE}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

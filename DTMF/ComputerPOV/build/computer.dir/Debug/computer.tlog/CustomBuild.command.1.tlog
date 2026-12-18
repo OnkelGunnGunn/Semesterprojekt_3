@@ -1,0 +1,10 @@
+^C:\SDU\3_SEMESTER\SEMESTERPROJECT\SEMESTERPROJEKT_3\DTMF\ONROBOTFILES\CMAKELISTS.TXT
+setlocal
+C:\Users\lucas\.pico-sdk\cmake\v4.3.4\bin\cmake.exe -SC:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles -BC:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build --check-stamp-file C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

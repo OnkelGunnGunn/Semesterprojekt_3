@@ -1,0 +1,1762 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      The system is: Windows - 10.0.26300 - AMD64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/"
+    found: "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      MSBuild version 18.4.0+6e61e96ac for .NET Framework
+      Build started 18-12-2026 17:21:56.
+      
+      Project "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\4.3.4\\CompilerIdC\\CompilerIdC.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+        Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+        Creating directory "Debug\\CompilerIdC.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdC.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        Touching "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+      ClCompile:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc145.pdb" /external:W0 /Gd /TC /FC /errorReport:queue CMakeCCompilerId.c
+        CMakeCCompilerId.c
+      Link:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdC.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdC.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdC.lib" /MACHINE:X64 Debug\\CMakeCCompilerId.obj
+        CompilerIdC.vcxproj -> C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\4.3.4\\CompilerIdC\\CompilerIdC.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_C_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_C_COMPILER=C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Deleting file "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+        Touching "Debug\\CompilerIdC.tlog\\CompilerIdC.lastbuildstate".
+      Done Building Project "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\4.3.4\\CompilerIdC\\CompilerIdC.vcxproj" (default targets).
+      
+      Build succeeded.
+          0 Warning(s)
+          0 Error(s)
+      
+      Time Elapsed 00:00:00.58
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+      
+      The C compiler identification is MSVC, found in:
+        C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/4.3.4/CompilerIdC/CompilerIdC.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:103 (__resolve_linker_path)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/Wolfram Research/WolframScript/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/Wolfram Research/WolframScript/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/lld-link"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/lld-link.com"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/lld-link.exe"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/lld-link"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/lld-link.com"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/lld-link.exe"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/lld-link"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/lld-link.com"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/lld-link.exe"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/lld-link"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/lld-link.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/lld-link.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/lld-link"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/lld-link.com"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/lld-link.exe"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/lld-link"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/lld-link.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/lld-link.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/lld-link"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/lld-link.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/lld-link.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link"
+      - "C:/Program Files/Wolfram Research/WolframScript/lld-link.com"
+      - "C:/Program Files/Wolfram Research/WolframScript/lld-link.exe"
+      - "C:/Program Files/Wolfram Research/WolframScript/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/lld-link"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/lld-link"
+      - "C:/msys64/ucrt64/bin/lld-link.com"
+      - "C:/msys64/ucrt64/bin/lld-link.exe"
+      - "C:/msys64/ucrt64/bin/lld-link"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/lld-link.com"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/lld-link.exe"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/lld-link"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/lld-link.com"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/lld-link.exe"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/lld-link"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/lld-link.com"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/lld-link.exe"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/Wolfram Research/WolframScript/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_MT"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "mt"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/Wolfram Research/WolframScript/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/mt.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/mt.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/mt"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/mt.com"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/mt.exe"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/mt"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/mt.com"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/mt.exe"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/mt"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/mt.com"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/mt.exe"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/mt"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/mt.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/mt.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/mt"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/mt.com"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/mt.exe"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/mt"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/mt.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/mt.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/mt"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/mt.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/mt.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/mt"
+      - "C:/Windows/System32/mt.com"
+      - "C:/Windows/System32/mt.exe"
+      - "C:/Windows/System32/mt"
+      - "C:/Windows/mt.com"
+      - "C:/Windows/mt.exe"
+      - "C:/Windows/mt"
+      - "C:/Windows/System32/wbem/mt.com"
+      - "C:/Windows/System32/wbem/mt.exe"
+      - "C:/Windows/System32/wbem/mt"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt"
+      - "C:/Windows/System32/OpenSSH/mt.com"
+      - "C:/Windows/System32/OpenSSH/mt.exe"
+      - "C:/Windows/System32/OpenSSH/mt"
+      - "C:/Program Files/dotnet/mt.com"
+      - "C:/Program Files/dotnet/mt.exe"
+      - "C:/Program Files/dotnet/mt"
+      - "C:/Program Files/MATLAB/R2025a/bin/mt.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/mt.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/mt"
+      - "C:/Program Files/Wolfram Research/WolframScript/mt.com"
+      - "C:/Program Files/Wolfram Research/WolframScript/mt.exe"
+      - "C:/Program Files/Wolfram Research/WolframScript/mt"
+      - "C:/Program Files/Git/cmd/mt.com"
+      - "C:/Program Files/Git/cmd/mt.exe"
+      - "C:/Program Files/Git/cmd/mt"
+      - "C:/Program Files/CMake/bin/mt.com"
+      - "C:/Program Files/CMake/bin/mt.exe"
+      - "C:/Program Files/CMake/bin/mt"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/mt.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/mt"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/mt.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/mt"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/mt.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/mt"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/mt.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/mt"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/mt.com"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/mt.exe"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/mt"
+      - "C:/msys64/ucrt64/bin/mt.com"
+      - "C:/msys64/ucrt64/bin/mt.exe"
+      - "C:/msys64/ucrt64/bin/mt"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/mt.com"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/mt.exe"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/mt"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/mt.com"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/mt.exe"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/mt"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/mt.com"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/mt.exe"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/mt"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/mt.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/mt.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/mt"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lib"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/Wolfram Research/WolframScript/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/lib.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/lib.exe"
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/"
+    found: "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      MSBuild version 18.4.0+6e61e96ac for .NET Framework
+      Build started 18-12-2026 17:22:07.
+      
+      Project "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\4.3.4\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+        Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+        Creating directory "Debug\\CompilerIdCXX.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        Touching "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+      ClCompile:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc145.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+        CompilerIdCXX.vcxproj -> C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\4.3.4\\CompilerIdCXX\\CompilerIdCXX.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_CXX_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_CXX_COMPILER=C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Deleting file "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+        Touching "Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.lastbuildstate".
+      Done Building Project "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\4.3.4\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default targets).
+      
+      Build succeeded.
+          0 Warning(s)
+          0 Error(s)
+      
+      Time Elapsed 00:00:00.64
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+      
+      The CXX compiler identification is MSVC, found in:
+        C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/4.3.4/CompilerIdCXX/CompilerIdCXX.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/Wolfram Research/WolframScript/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/lld-link"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/lld-link.com"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/lld-link.exe"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/lld-link"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/lld-link.com"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/lld-link.exe"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/lld-link"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/lld-link.com"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/lld-link.exe"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/lld-link"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/lld-link.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/lld-link.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/lld-link"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/lld-link.com"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/lld-link.exe"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/lld-link"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/lld-link.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/lld-link.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/lld-link"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/lld-link.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/lld-link.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link"
+      - "C:/Program Files/Wolfram Research/WolframScript/lld-link.com"
+      - "C:/Program Files/Wolfram Research/WolframScript/lld-link.exe"
+      - "C:/Program Files/Wolfram Research/WolframScript/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/lld-link"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/lld-link"
+      - "C:/msys64/ucrt64/bin/lld-link.com"
+      - "C:/msys64/ucrt64/bin/lld-link.exe"
+      - "C:/msys64/ucrt64/bin/lld-link"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/lld-link.com"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/lld-link.exe"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/lld-link"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/lld-link.com"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/lld-link.exe"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/lld-link"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/lld-link.com"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/lld-link.exe"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/lld-link"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/lld-link"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineRCCompiler.cmake:40 (find_program)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/Platform/Windows-MSVC.cmake:592 (enable_language)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/Platform/Windows-MSVC.cmake:565 (__windows_compiler_msvc_enable_rc)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/Platform/Windows-MSVC-C.cmake:5 (__windows_compiler_msvc)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeCInformation.cmake:48 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_RC_COMPILER"
+    description: "RC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "rc"
+    candidate_directories:
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/Wolfram Research/WolframScript/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/sbin/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/"
+      - "C:/Program Files (x86)/DTMFComputer/bin/"
+      - "C:/Program Files (x86)/DTMFComputer/sbin/"
+      - "C:/Program Files (x86)/DTMFComputer/"
+    searched_directories:
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/rc.com"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/rc.exe"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/rc"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/rc.com"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/rc.exe"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/rc"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/rc.com"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/rc.exe"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/rc"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/rc.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/rc.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/rc"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/rc.com"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/rc.exe"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/rc"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/rc.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/rc.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/rc"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/rc.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/rc.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/rc"
+      - "C:/Windows/System32/rc.com"
+      - "C:/Windows/System32/rc.exe"
+      - "C:/Windows/System32/rc"
+      - "C:/Windows/rc.com"
+      - "C:/Windows/rc.exe"
+      - "C:/Windows/rc"
+      - "C:/Windows/System32/wbem/rc.com"
+      - "C:/Windows/System32/wbem/rc.exe"
+      - "C:/Windows/System32/wbem/rc"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc"
+      - "C:/Windows/System32/OpenSSH/rc.com"
+      - "C:/Windows/System32/OpenSSH/rc.exe"
+      - "C:/Windows/System32/OpenSSH/rc"
+      - "C:/Program Files/dotnet/rc.com"
+      - "C:/Program Files/dotnet/rc.exe"
+      - "C:/Program Files/dotnet/rc"
+      - "C:/Program Files/MATLAB/R2025a/bin/rc.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/rc.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/rc"
+      - "C:/Program Files/Wolfram Research/WolframScript/rc.com"
+      - "C:/Program Files/Wolfram Research/WolframScript/rc.exe"
+      - "C:/Program Files/Wolfram Research/WolframScript/rc"
+      - "C:/Program Files/Git/cmd/rc.com"
+      - "C:/Program Files/Git/cmd/rc.exe"
+      - "C:/Program Files/Git/cmd/rc"
+      - "C:/Program Files/CMake/bin/rc.com"
+      - "C:/Program Files/CMake/bin/rc.exe"
+      - "C:/Program Files/CMake/bin/rc"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/rc.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/rc.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/rc"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/rc.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/rc.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/rc"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/rc.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/rc.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/rc"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/rc.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/rc.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/rc"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/rc.com"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/rc.exe"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/rc"
+      - "C:/msys64/ucrt64/bin/rc.com"
+      - "C:/msys64/ucrt64/bin/rc.exe"
+      - "C:/msys64/ucrt64/bin/rc"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/rc.com"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/rc.exe"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/rc"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/rc.com"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/rc.exe"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/rc"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/rc.com"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/rc.exe"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/rc"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/rc.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/rc.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/rc"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc.com"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc.exe"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc"
+      - "C:/Program Files/bin/rc.com"
+      - "C:/Program Files/bin/rc.exe"
+      - "C:/Program Files/bin/rc"
+      - "C:/Program Files/sbin/rc.com"
+      - "C:/Program Files/sbin/rc.exe"
+      - "C:/Program Files/sbin/rc"
+      - "C:/Program Files/rc.com"
+      - "C:/Program Files/rc.exe"
+      - "C:/Program Files/rc"
+      - "C:/Program Files (x86)/bin/rc.com"
+      - "C:/Program Files (x86)/bin/rc.exe"
+      - "C:/Program Files (x86)/bin/rc"
+      - "C:/Program Files (x86)/sbin/rc.com"
+      - "C:/Program Files (x86)/sbin/rc.exe"
+      - "C:/Program Files (x86)/sbin/rc"
+      - "C:/Program Files (x86)/rc.com"
+      - "C:/Program Files (x86)/rc.exe"
+      - "C:/Program Files (x86)/rc"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/rc.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/rc.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/rc"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/sbin/rc.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/sbin/rc.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/sbin/rc"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/rc.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/rc.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/rc"
+      - "C:/Program Files (x86)/DTMFComputer/bin/rc.com"
+      - "C:/Program Files (x86)/DTMFComputer/bin/rc.exe"
+      - "C:/Program Files (x86)/DTMFComputer/bin/rc"
+      - "C:/Program Files (x86)/DTMFComputer/sbin/rc.com"
+      - "C:/Program Files (x86)/DTMFComputer/sbin/rc.exe"
+      - "C:/Program Files (x86)/DTMFComputer/sbin/rc"
+      - "C:/Program Files (x86)/DTMFComputer/rc.com"
+      - "C:/Program Files (x86)/DTMFComputer/rc.exe"
+      - "C:/Program Files (x86)/DTMFComputer/rc"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/DTMFComputer"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4"
+        - "C:/Program Files (x86)/DTMFComputer"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-u42spw"
+      binary: "C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-u42spw"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
+      CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-u42spw'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_850ba.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=18.0 /v:n
+        MSBuild version 18.4.0+6e61e96ac for .NET Framework
+        Build started 18-12-2026 17:22:18.
+        
+        Project "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u42spw\\cmTC_850ba.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u42spw\\Debug\\".
+          Creating directory "cmTC_850ba.dir\\Debug\\cmTC_850ba.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_850ba.dir\\Debug\\cmTC_850ba.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_850ba.dir\\Debug\\cmTC_850ba.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_850ba.dir\\Debug\\\\" /Fd"cmTC_850ba.dir\\Debug\\vc145.pdb" /external:W1 /TC /errorReport:queue "C:\\Users\\lucas\\.pico-sdk\\cmake\\v4.3.4\\share\\cmake-4.3\\Modules\\CMakeCCompilerABI.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.50.35728 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_850ba.dir\\Debug\\\\" /Fd"cmTC_850ba.dir\\Debug\\vc145.pdb" /external:W1 /TC /errorReport:queue "C:\\Users\\lucas\\.pico-sdk\\cmake\\v4.3.4\\share\\cmake-4.3\\Modules\\CMakeCCompilerABI.c"
+          CMakeCCompilerABI.c
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u42spw\\Debug\\cmTC_850ba.exe" /INCREMENTAL /ILK:"cmTC_850ba.dir\\Debug\\cmTC_850ba.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-u42spw/Debug/cmTC_850ba.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-u42spw/Debug/cmTC_850ba.lib" /MACHINE:X64  /machine:x64 cmTC_850ba.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_850ba.vcxproj -> C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u42spw\\Debug\\cmTC_850ba.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_850ba.dir\\Debug\\cmTC_850ba.tlog\\unsuccessfulbuild".
+          Touching "cmTC_850ba.dir\\Debug\\cmTC_850ba.tlog\\cmTC_850ba.lastbuildstate".
+        Done Building Project "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-u42spw\\cmTC_850ba.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:00.54
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        linker tool for 'C': C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/HostX64/x64/link.exe
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Running the C compiler's linker: "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.50.35728.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-mp0p21"
+      binary: "C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-mp0p21"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-mp0p21'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_b821b.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=18.0 /v:n
+        MSBuild version 18.4.0+6e61e96ac for .NET Framework
+        Build started 18-12-2026 17:22:19.
+        
+        Project "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mp0p21\\cmTC_b821b.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mp0p21\\Debug\\".
+          Creating directory "cmTC_b821b.dir\\Debug\\cmTC_b821b.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_b821b.dir\\Debug\\cmTC_b821b.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_b821b.dir\\Debug\\cmTC_b821b.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GR /Fo"cmTC_b821b.dir\\Debug\\\\" /Fd"cmTC_b821b.dir\\Debug\\vc145.pdb" /external:W1 /TP /errorReport:queue "C:\\Users\\lucas\\.pico-sdk\\cmake\\v4.3.4\\share\\cmake-4.3\\Modules\\CMakeCXXCompilerABI.cpp"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.50.35728 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GR /Fo"cmTC_b821b.dir\\Debug\\\\" /Fd"cmTC_b821b.dir\\Debug\\vc145.pdb" /external:W1 /TP /errorReport:queue "C:\\Users\\lucas\\.pico-sdk\\cmake\\v4.3.4\\share\\cmake-4.3\\Modules\\CMakeCXXCompilerABI.cpp"
+          CMakeCXXCompilerABI.cpp
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mp0p21\\Debug\\cmTC_b821b.exe" /INCREMENTAL /ILK:"cmTC_b821b.dir\\Debug\\cmTC_b821b.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-mp0p21/Debug/cmTC_b821b.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/SDU/3_Semester/Semesterproject/Semesterprojekt_3/DTMF/OnRobotFiles/build/CMakeFiles/CMakeScratch/TryCompile-mp0p21/Debug/cmTC_b821b.lib" /MACHINE:X64  /machine:x64 cmTC_b821b.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_b821b.vcxproj -> C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mp0p21\\Debug\\cmTC_b821b.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_b821b.dir\\Debug\\cmTC_b821b.tlog\\unsuccessfulbuild".
+          Touching "cmTC_b821b.dir\\Debug\\cmTC_b821b.tlog\\cmTC_b821b.lastbuildstate".
+        Done Building Project "C:\\SDU\\3_Semester\\Semesterproject\\Semesterprojekt_3\\DTMF\\OnRobotFiles\\build\\CMakeFiles\\CMakeScratch\\TryCompile-mp0p21\\cmTC_b821b.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:00.60
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        linker tool for 'CXX': C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/HostX64/x64/link.exe
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Running the CXX compiler's linker: "C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.50.35728.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/FindPkgConfig.cmake:517 (find_program)"
+      - "CMakeLists.txt:10 (find_package)"
+    mode: "program"
+    variable: "PKG_CONFIG_EXECUTABLE"
+    description: "pkg-config executable"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "pkg-config.bat"
+      - "pkg-config"
+      - "pkgconf"
+    candidate_directories:
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/Wolfram Research/WolframScript/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/lucas/AppData/Roaming/Python/Scripts/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/bin/"
+      - "C:/SDU/2_Semester/Semesterprojekt/opencv/build/x64/vc16/lib/"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/lucas/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/sbin/"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/"
+      - "C:/Program Files (x86)/DTMFComputer/bin/"
+      - "C:/Program Files (x86)/DTMFComputer/sbin/"
+      - "C:/Program Files (x86)/DTMFComputer/"
+    searched_directories:
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkg-config.bat.com"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkg-config.bat.exe"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkg-config.bat"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkg-config.com"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkg-config.exe"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkg-config"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkgconf.com"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkgconf.exe"
+      - "C:/Users/lucas/.vscode/extensions/vadimcn.vscode-lldb-1.12.1/bin/pkgconf"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkg-config.bat.com"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkg-config.bat.exe"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkg-config.bat"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkg-config.com"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkg-config.exe"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkg-config"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkgconf.com"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkgconf.exe"
+      - "C:/Users/lucas/.pico-sdk/toolchain/15_2_Rel1/bin/pkgconf"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkg-config.bat.com"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkg-config.bat.exe"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkg-config.bat"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkg-config.com"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkg-config.exe"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkg-config"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkgconf.com"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkgconf.exe"
+      - "C:/Users/lucas/.pico-sdk/picotool/2.3.1/picotool/pkgconf"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkg-config.bat.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkg-config.bat.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkg-config.bat"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkg-config.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkg-config.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkg-config"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkgconf.com"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkgconf.exe"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin/pkgconf"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkg-config.bat.com"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkg-config.bat.exe"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkg-config.bat"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkg-config.com"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkg-config.exe"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkg-config"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkgconf.com"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkgconf.exe"
+      - "C:/Users/lucas/.pico-sdk/ninja/v1.13.2/pkgconf"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkg-config.bat.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkg-config.bat.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkg-config.bat"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkg-config.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkg-config.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkg-config"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkgconf.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkgconf.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/pkgconf"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkg-config.bat.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkg-config.bat.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkg-config.bat"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkg-config.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkg-config.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkg-config"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkgconf.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkgconf.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/pkgconf"
+      - "C:/Windows/System32/pkg-config.bat.com"
+      - "C:/Windows/System32/pkg-config.bat.exe"
+      - "C:/Windows/System32/pkg-config.bat"
+      - "C:/Windows/System32/pkg-config.com"
+      - "C:/Windows/System32/pkg-config.exe"
+      - "C:/Windows/System32/pkg-config"
+      - "C:/Windows/System32/pkgconf.com"
+      - "C:/Windows/System32/pkgconf.exe"
+      - "C:/Windows/System32/pkgconf"
+      - "C:/Windows/pkg-config.bat.com"
+      - "C:/Windows/pkg-config.bat.exe"
+      - "C:/Windows/pkg-config.bat"
+      - "C:/Windows/pkg-config.com"
+      - "C:/Windows/pkg-config.exe"
+      - "C:/Windows/pkg-config"
+      - "C:/Windows/pkgconf.com"
+      - "C:/Windows/pkgconf.exe"
+      - "C:/Windows/pkgconf"
+      - "C:/Windows/System32/wbem/pkg-config.bat.com"
+      - "C:/Windows/System32/wbem/pkg-config.bat.exe"
+      - "C:/Windows/System32/wbem/pkg-config.bat"
+      - "C:/Windows/System32/wbem/pkg-config.com"
+      - "C:/Windows/System32/wbem/pkg-config.exe"
+      - "C:/Windows/System32/wbem/pkg-config"
+      - "C:/Windows/System32/wbem/pkgconf.com"
+      - "C:/Windows/System32/wbem/pkgconf.exe"
+      - "C:/Windows/System32/wbem/pkgconf"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.bat.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.bat.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.bat"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkgconf.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkgconf.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkgconf"
+      - "C:/Windows/System32/OpenSSH/pkg-config.bat.com"
+      - "C:/Windows/System32/OpenSSH/pkg-config.bat.exe"
+      - "C:/Windows/System32/OpenSSH/pkg-config.bat"
+      - "C:/Windows/System32/OpenSSH/pkg-config.com"
+      - "C:/Windows/System32/OpenSSH/pkg-config.exe"
+      - "C:/Windows/System32/OpenSSH/pkg-config"
+      - "C:/Windows/System32/OpenSSH/pkgconf.com"
+      - "C:/Windows/System32/OpenSSH/pkgconf.exe"
+      - "C:/Windows/System32/OpenSSH/pkgconf"
+      - "C:/Program Files/dotnet/pkg-config.bat.com"
+      - "C:/Program Files/dotnet/pkg-config.bat.exe"
+      - "C:/Program Files/dotnet/pkg-config.bat"
+      - "C:/Program Files/dotnet/pkg-config.com"
+      - "C:/Program Files/dotnet/pkg-config.exe"
+      - "C:/Program Files/dotnet/pkg-config"
+      - "C:/Program Files/dotnet/pkgconf.com"
+      - "C:/Program Files/dotnet/pkgconf.exe"
+      - "C:/Program Files/dotnet/pkgconf"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkg-config.bat.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkg-config.bat.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkg-config.bat"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkg-config.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkg-config.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkg-config"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkgconf.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkgconf.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/pkgconf"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkg-config.bat.com"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkg-config.bat.exe"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkg-config.bat"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkg-config.com"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkg-config.exe"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkg-config"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkgconf.com"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkgconf.exe"
+      - "C:/Program Files/Wolfram Research/WolframScript/pkgconf"
+      - "C:/Program Files/Git/cmd/pkg-config.bat.com"
+      - "C:/Program Files/Git/cmd/pkg-config.bat.exe"
+      - "C:/Program Files/Git/cmd/pkg-config.bat"
+      - "C:/Program Files/Git/cmd/pkg-config.com"
+      - "C:/Program Files/Git/cmd/pkg-config.exe"
+      - "C:/Program Files/Git/cmd/pkg-config"
+      - "C:/Program Files/Git/cmd/pkgconf.com"
+      - "C:/Program Files/Git/cmd/pkgconf.exe"
+      - "C:/Program Files/Git/cmd/pkgconf"
+      - "C:/Program Files/CMake/bin/pkg-config.bat.com"
+      - "C:/Program Files/CMake/bin/pkg-config.bat.exe"
+      - "C:/Program Files/CMake/bin/pkg-config.bat"
+      - "C:/Program Files/CMake/bin/pkg-config.com"
+      - "C:/Program Files/CMake/bin/pkg-config.exe"
+      - "C:/Program Files/CMake/bin/pkg-config"
+      - "C:/Program Files/CMake/bin/pkgconf.com"
+      - "C:/Program Files/CMake/bin/pkgconf.exe"
+      - "C:/Program Files/CMake/bin/pkgconf"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkg-config.bat.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkg-config.bat.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkg-config.bat"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkg-config.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkg-config.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkg-config"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkgconf.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkgconf.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/Scripts/pkgconf"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkg-config.bat.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkg-config.bat.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkg-config.bat"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkg-config.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkg-config.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkg-config"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkgconf.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkgconf.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Python/Python314/pkgconf"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkg-config.bat.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkg-config.bat.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkg-config.bat"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkg-config.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkg-config.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkg-config"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkgconf.com"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkgconf.exe"
+      - "C:/Users/lucas/AppData/Local/Microsoft/WindowsApps/pkgconf"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkg-config.bat.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkg-config.bat.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkg-config.bat"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkg-config.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkg-config.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkg-config"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkgconf.com"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkgconf.exe"
+      - "C:/Users/lucas/AppData/Local/Programs/Microsoft VS Code/bin/pkgconf"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkg-config.bat.com"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkg-config.bat.exe"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkg-config.bat"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkg-config.com"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkg-config.exe"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkg-config"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkgconf.com"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkgconf.exe"
+      - "C:/Users/lucas/AppData/Local/GitHubDesktop/bin/pkgconf"
+      - "C:/msys64/ucrt64/bin/pkg-config.bat.com"
+      - "C:/msys64/ucrt64/bin/pkg-config.bat.exe"
+      - "C:/msys64/ucrt64/bin/pkg-config.bat"
+      - "C:/msys64/ucrt64/bin/pkg-config.com"
+    found: "C:/msys64/ucrt64/bin/pkg-config.exe"
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/DTMFComputer"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4"
+        - "C:/Program Files (x86)/DTMFComputer"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/share/cmake-4.3/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:13 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_PORTAUDIO_portaudio"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "portaudio"
+    candidate_directories:
+      - "C:/msys64/ucrt64/lib/"
+    found: "C:/msys64/ucrt64/lib/libportaudio.a"
+    search_context:
+      ENV{PATH}:
+        - "c:\\Users\\lucas\\.vscode\\extensions\\vadimcn.vscode-lldb-1.12.1\\bin"
+        - "C:\\Users\\lucas/.pico-sdk/toolchain/15_2_Rel1/bin"
+        - "C:\\Users\\lucas/.pico-sdk/picotool/2.3.1/picotool"
+        - "C:\\Users\\lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "C:\\Users\\lucas/.pico-sdk/ninja/v1.13.2"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\Wolfram Research\\WolframScript\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Python\\Python314\\"
+        - "C:\\Users\\lucas\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:\\Users\\lucas\\AppData\\Roaming\\Python\\Scripts"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\bin"
+        - "C:\\SDU\\2_Semester\\Semesterprojekt\\opencv\\build\\x64\\vc16\\lib"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "c:\\Users\\lucas\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\lucas\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/DTMFComputer"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4"
+        - "C:/Program Files (x86)/DTMFComputer"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "C:/Program Files (x86)/DTMFComputer/bin"
+        - "C:/Users/lucas/.pico-sdk/cmake/v4.3.4/bin"
+        - "/bin"
+...

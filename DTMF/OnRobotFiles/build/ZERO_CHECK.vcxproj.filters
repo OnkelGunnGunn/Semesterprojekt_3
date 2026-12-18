@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\SDU\3_Semester\Semesterproject\Semesterprojekt_3\DTMF\OnRobotFiles\build\CMakeFiles\69a49a7594006e1157b1f8a88f427efd\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F9902D44-6D8F-3037-A326-4B858C742FDE}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
