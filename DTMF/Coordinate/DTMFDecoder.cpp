@@ -1,4 +1,3 @@
-
 #include "DTMFDecoder.h"
 
 #include <iostream>
@@ -8,11 +7,13 @@
 
 namespace
 {
+    // Standard DTMF frequencies
     const double frequencies[8] = {
         697, 770, 852, 941,
         1209, 1336, 1477, 1633
     };
 
+    // DTMF keypad
     const char keys[4][4] = {
         {'1', '2', '3', 'A'},
         {'4', '5', '6', 'B'},
@@ -21,6 +22,17 @@ namespace
     };
 
     constexpr double PI = 3.14159265358979323846;
+
+    // Detection settings
+    constexpr double RMS_THRESHOLD = 0.01;
+    constexpr double DOMINANCE_RATIO = 2.5;
+    constexpr double MIN_FREQUENCY_RATIO = 0.04;
+
+    // Require two consecutive detections
+    constexpr int REQUIRED_DETECTIONS = 2;
+
+    // Require two silent windows before accepting the same key again
+    constexpr int REQUIRED_SILENCE = 2;
 }
 
 DTMFDecoder::DTMFDecoder()
@@ -38,8 +50,9 @@ DTMFDecoder::~DTMFDecoder()
     close();
 }
 
+
 // --------------------------------
-// Initialisering
+// INITIALIZATION
 // --------------------------------
 
 bool DTMFDecoder::initialize(int deviceIndex)
@@ -119,29 +132,54 @@ bool DTMFDecoder::initialize(int deviceIndex)
 
     initialized = true;
 
+    std::cout << "Microphone initialized successfully."
+              << std::endl;
+
+    std::cout << "Sample rate: " << SAMPLE_RATE
+              << " Hz" << std::endl;
+
+    std::cout << "Window size: " << N
+              << " samples" << std::endl;
+
     return true;
 }
 
+
 // --------------------------------
-// Vis tilgængelige mikrofoner
+// LIST INPUT DEVICES
 // --------------------------------
 
 void DTMFDecoder::listInputDevices()
 {
-    Pa_Initialize();
+    PaError error = Pa_Initialize();
+
+    if (error != paNoError)
+    {
+        std::cerr << "PortAudio initialization failed."
+                  << std::endl;
+        return;
+    }
 
     int count = Pa_GetDeviceCount();
 
     std::cout << "\nAvailable microphones:\n";
 
-    for (int i = 0; i < count; i++)
+    if (count < 0)
     {
-        const PaDeviceInfo* info = Pa_GetDeviceInfo(i);
-
-        if (info && info->maxInputChannels > 0)
+        std::cerr << "Could not get device count."
+                  << std::endl;
+    }
+    else
+    {
+        for (int i = 0; i < count; i++)
         {
-            std::cout << i << ": "
-                      << info->name << std::endl;
+            const PaDeviceInfo* info = Pa_GetDeviceInfo(i);
+
+            if (info && info->maxInputChannels > 0)
+            {
+                std::cout << i << ": "
+                          << info->name << std::endl;
+            }
         }
     }
 
@@ -150,8 +188,9 @@ void DTMFDecoder::listInputDevices()
     Pa_Terminate();
 }
 
+
 // --------------------------------
-// Goertzel
+// GOERTZEL ALGORITHM
 // --------------------------------
 
 double DTMFDecoder::goertzel(
@@ -169,18 +208,23 @@ double DTMFDecoder::goertzel(
 
     for (int i = 0; i < N; i++)
     {
-        q0 = coeff * q1 - q2 + signal[i];
+        q0 = signal[i] + coeff * q1 - q2;
 
         q2 = q1;
         q1 = q0;
     }
 
-    return q1 * q1 + q2 * q2 -
-           coeff * q1 * q2;
+    double power =
+        q1 * q1 +
+        q2 * q2 -
+        coeff * q1 * q2;
+
+    return std::max(0.0, power);
 }
 
+
 // --------------------------------
-// Find stærkeste frekvens
+// FIND STRONGEST FREQUENCY
 // --------------------------------
 
 int DTMFDecoder::strongest(
@@ -200,14 +244,19 @@ int DTMFDecoder::strongest(
     return best;
 }
 
+
 // --------------------------------
-// DTMF detektion
+// DTMF DETECTION
 // --------------------------------
 
 char DTMFDecoder::detectDTMF()
 {
     double signal[N];
     double powers[8];
+
+    // --------------------------------
+    // 1. Calculate DC offset
+    // --------------------------------
 
     double mean = 0.0;
 
@@ -218,45 +267,64 @@ char DTMFDecoder::detectDTMF()
 
     mean /= N;
 
+    // --------------------------------
+    // 2. Remove DC offset and calculate RMS
+    // --------------------------------
+
     double energy = 0.0;
 
     for (int i = 0; i < N; i++)
     {
-        signal[i] = samples[i] - mean;
+        signal[i] = static_cast<double>(samples[i]) - mean;
+
         energy += signal[i] * signal[i];
     }
 
     double rms = sqrt(energy / N);
-    //std::cout << "Microphone RMS: " << rms << std::endl;
 
-    if (rms < 0.0003)
+    // Reject signals that are too weak
+    if (rms < RMS_THRESHOLD)
     {
         return '\0';
     }
 
-    // Hann window
+    // --------------------------------
+    // 3. Apply Hann window
+    // --------------------------------
+
+    double windowEnergy = 0.0;
+
     for (int i = 0; i < N; i++)
     {
         double window =
-            0.5 - 0.5 * cos(
+            0.5 * (1.0 - cos(
                 2.0 * PI * i / (N - 1)
-            );
+            ));
 
         signal[i] *= window;
+
+        windowEnergy += signal[i] * signal[i];
     }
+
+    // --------------------------------
+    // 4. Calculate Goertzel power
+    // --------------------------------
 
     for (int i = 0; i < 8; i++)
     {
         powers[i] = goertzel(signal, frequencies[i]);
     }
 
+    // --------------------------------
+    // 5. Find strongest row and column
+    // --------------------------------
+
     int row = strongest(powers, 0);
     int col = strongest(powers, 4);
 
-    /*std::cout << "RMS: " << rms
-          << " | Low: " << frequencies[row]
-          << " Hz | High: " << frequencies[col]
-          << " Hz" << std::endl;*/
+    // --------------------------------
+    // 6. Check frequency dominance
+    // --------------------------------
 
     double secondRow = 0.0;
     double secondCol = 0.0;
@@ -265,58 +333,86 @@ char DTMFDecoder::detectDTMF()
     {
         if (i != row)
         {
-            secondRow = std::max(secondRow, powers[i]);
+            secondRow = std::max(
+                secondRow,
+                powers[i]
+            );
         }
 
         if (i != col - 4)
         {
-            secondCol = std::max(secondCol, powers[i + 4]);
+            secondCol = std::max(
+                secondCol,
+                powers[i + 4]
+            );
         }
     }
 
-    if (powers[row] < secondRow * 2.0)
+    if (secondRow > 0.0 &&
+        powers[row] < secondRow * DOMINANCE_RATIO)
     {
         return '\0';
     }
 
-    if (powers[col] < secondCol * 2.0)
+    if (secondCol > 0.0 &&
+        powers[col] < secondCol * DOMINANCE_RATIO)
     {
         return '\0';
     }
 
-    double threshold =
-        N * N * rms * rms * 0.015;
+    // --------------------------------
+    // 7. Check that both frequencies
+    //    contain sufficient energy
+    // --------------------------------
 
-    if (powers[row] < threshold ||
-        powers[col] < threshold)
+    double minimumPower =
+        N * windowEnergy * MIN_FREQUENCY_RATIO;
+
+    if (powers[row] < minimumPower ||
+        powers[col] < minimumPower)
     {
         return '\0';
     }
+
+    // --------------------------------
+    // 8. Return detected DTMF key
+    // --------------------------------
 
     return keys[row][col - 4];
 }
 
+
 // --------------------------------
-// Læs én ny DTMF-tone
+// READ ONE DTMF KEY
 // --------------------------------
-
-
-
 
 char DTMFDecoder::readKey()
 {
     if (!initialized)
-        return '\0';
-
-    PaError error = Pa_ReadStream(stream, samples, N);
-
-    if (error != paNoError &&
-        error != paInputOverflowed)
     {
         return '\0';
     }
 
+    PaError error = Pa_ReadStream(
+        stream,
+        samples,
+        N
+    );
+
+    if (error != paNoError &&
+        error != paInputOverflowed)
+    {
+        std::cerr << "Microphone read error: "
+                  << Pa_GetErrorText(error) << std::endl;
+
+        return '\0';
+    }
+
     char key = detectDTMF();
+
+    // --------------------------------
+    // No valid tone detected
+    // --------------------------------
 
     if (key == '\0')
     {
@@ -325,7 +421,7 @@ char DTMFDecoder::readKey()
 
         silenceCount++;
 
-        if (silenceCount >= 2)
+        if (silenceCount >= REQUIRED_SILENCE)
         {
             previousKey = '\0';
         }
@@ -334,6 +430,10 @@ char DTMFDecoder::readKey()
     }
 
     silenceCount = 0;
+
+    // --------------------------------
+    // Check candidate key
+    // --------------------------------
 
     if (key != candidateKey)
     {
@@ -345,9 +445,15 @@ char DTMFDecoder::readKey()
         candidateCount++;
     }
 
-    if (candidateCount >= 2 && key != previousKey)
+    // --------------------------------
+    // Accept stable key only once
+    // --------------------------------
+
+    if (candidateCount >= REQUIRED_DETECTIONS &&
+        key != previousKey)
     {
         previousKey = key;
+
         return key;
     }
 
@@ -355,10 +461,8 @@ char DTMFDecoder::readKey()
 }
 
 
-
-
 // --------------------------------
-// Vent på en bestemt sekvens
+// WAIT FOR A SEQUENCE
 // --------------------------------
 
 bool DTMFDecoder::waitForSequence(
@@ -400,8 +504,9 @@ bool DTMFDecoder::waitForSequence(
     return false;
 }
 
+
 // --------------------------------
-// Luk mikrofon
+// CLOSE MICROPHONE
 // --------------------------------
 
 void DTMFDecoder::close()
@@ -410,6 +515,7 @@ void DTMFDecoder::close()
     {
         Pa_StopStream(stream);
         Pa_CloseStream(stream);
+
         stream = nullptr;
     }
 
