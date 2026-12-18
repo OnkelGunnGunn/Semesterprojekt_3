@@ -227,6 +227,7 @@ char DTMFDecoder::detectDTMF()
     }
 
     double rms = sqrt(energy / N);
+    std::cout << "Microphone RMS: " << rms << std::endl;
 
     if (rms < 0.08)
     {

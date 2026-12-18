@@ -80,6 +80,7 @@ bool CommunicationProtocol::verifyRobotChecksum(
 }
 
 // Calculate and send checksum
+
 bool CommunicationProtocol::sendChecksum(
     const std::string& data,
     DTMFReceiver& receiver)
@@ -94,21 +95,20 @@ bool CommunicationProtocol::sendChecksum(
 
     std::string checksumString = std::to_string(checksum);
 
-    std::string FinalString = "A";
-    FinalString += checksumString;
-    // Always send two digits
+    // Checksummen skal altid bestå af to cifre
     if (checksumString.length() < 2)
     {
         checksumString = "0" + checksumString;
     }
 
+    // Tilføj start- og slutmarkør
+    std::string finalSequence =
+        "A" + checksumString + "B";
+
     std::cout << "Sending checksum: "
-              << checksumString << std::endl;
+              << finalSequence << std::endl;
 
-    FinalString += "B";
-    
-
-    receiver.sendSequence(FinalString);
+    receiver.sendSequence(finalSequence);
 
     return true;
 }

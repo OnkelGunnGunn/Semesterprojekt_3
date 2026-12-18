@@ -1,33 +1,29 @@
 
 #include <iostream>
 #include <string>
+#include <thread>
 #include <chrono>
 
 #include "Coordinate/Coordinate.h"
 #include "Coordinate/DTMFEncoder.h"
-#include "Coordinate/AudioPlayer.h"
 #include "Coordinate/CommunicationProtocol.h"
-#include "Communication/PicoCommunication.h"
+#include "Coordinate/DTMFReceiver.h"
 
 int main()
 {
     DTMFEncoder encoder;
-    AudioPlayer player;
-    PicoCommunication pico("COM12");
     CommunicationProtocol verify;
-
+    DTMFReceiver receiver;
 
     // --------------------------------
     // 1. Initialisering
     // --------------------------------
 
-    player.initialize();
-
-    //player.playSequence("123456789CCCD#*", encoder);
-
-    if (!pico.connect())
+    // Device 1 = Mikrofon (USB Audio Device)
+    if (!receiver.initialize(1))
     {
-        std::cerr << "Could not connect to Pico!" << std::endl;
+        std::cerr << "Could not initialize audio system!"
+                  << std::endl;
         return 1;
     }
 
@@ -40,27 +36,38 @@ int main()
     Coordinate message(1111.2222, 6677.8989, 123456789, 11);
 
     std::string messageString = message.toString();
-
     std::string encodedData = encoder.encode(messageString);
 
+    // Fjern A og B før checksum beregnes
     std::string originalData = encodedData;
 
-    // Fjerner Start og slut kritirie A og B
-    if (originalData.front() == 'A' &&
-        originalData.back() == 'B')
+    if (originalData.length() < 2 ||
+        originalData.front() != 'A' ||
+        originalData.back() != 'B')
     {
-        originalData = originalData.substr(
-            1, originalData.length() - 2
-        );
+        std::cerr << "Invalid encoded coordinate sequence!"
+                  << std::endl;
+        return 1;
     }
 
-    // Beregn checksum ud fra de originale koordinater
-    int expectedChecksum = verify.calculateChecksum(originalData);
+    originalData = originalData.substr(
+        1, originalData.length() - 2
+    );
 
+    int expectedChecksum =
+        verify.calculateChecksum(originalData);
+
+    if (expectedChecksum < 0)
+    {
+        std::cerr << "Could not calculate checksum!"
+                  << std::endl;
+        return 1;
+    }
 
     std::cout << "Coordinates: " << messageString << std::endl;
     std::cout << "Encoded data: " << encodedData << std::endl;
-    std::cout << "Expected checksum: "<< expectedChecksum << std::endl;
+    std::cout << "Expected checksum: "
+              << expectedChecksum << std::endl;
 
     // --------------------------------
     // 3. Handshake
@@ -70,93 +77,97 @@ int main()
 
     while (!confirmed)
     {
-        std::cout << "\nSending DD to robot..." << std::endl;
+        std::cout << "\nSending DD to robot..."
+                  << std::endl;
 
-        // Afspil DD gennem højttalerne
-        Pa_Sleep(500);
-        player.playSequence("DD", encoder);
+        std::this_thread::sleep_for(
+            std::chrono::milliseconds(500)
+        );
 
-        std::cout << "Waiting for robot confirmation..." << std::endl;
+        // Send DD gennem computerens højttalere
+        receiver.sendSequence("DD");
 
-        // Vent op til 5 sekunder på DD fra Pico
-        confirmed = pico.waitForMessage("DD", 5000);
+        std::cout << "Waiting for robot confirmation..."
+                  << std::endl;
+
+        // Modtag DD gennem computerens mikrofon
+        confirmed = receiver.waitForDDConfirmation(5);
 
         if (confirmed)
         {
-            std::cout << "Received DD from Pico!" << std::endl;
+            std::cout << "Received DD from robot!"
+                      << std::endl;
         }
         else
         {
-            std::cout << "No DD received from Pico!" << std::endl;
+            std::cout << "No DD received. Retrying..."
+                      << std::endl;
         }
     }
 
-    // --------------------------------
-    // 4. Handshake gennemført
-    // --------------------------------
-
     std::cout << "\nHANDSHAKE SUCCESSFUL!" << std::endl;
 
-    Pa_Sleep(800);
+    std::this_thread::sleep_for(
+        std::chrono::milliseconds(800)
+    );
 
     // --------------------------------
-    // 5. Send koordinater
+    // 4. Send koordinater
     // --------------------------------
 
-    std::cout << "\nSending coordinates..." << std::endl;
+    std::cout << "\nSending coordinates..."
+              << std::endl;
 
-
-    player.playSequence(encodedData, encoder);
+    // encodedData indeholder allerede A og B
+    receiver.sendSequence(encodedData);
 
     std::cout << "Coordinates sent!" << std::endl;
 
     // --------------------------------
-    // 6. Vent på Picoens modtagne data
+    // 5. Modtag checksum fra robotten
     // --------------------------------
 
-    std::cout << "\nWaiting for received sequence..." << std::endl;
+    std::cout << "\nWaiting for robot checksum..."
+              << std::endl;
 
-    std::string receivedSequence;
-    int receivedChecksumInt;
+    int receivedChecksum = receiver.listenForChecksum(30);
 
-    auto deadline =
-        std::chrono::steady_clock::now() +
-        std::chrono::seconds(30);
-
-    bool received = false;
-
-    while (std::chrono::steady_clock::now() < deadline)
+    if (receivedChecksum == -1)
     {
-        if (pico.readSequence(receivedSequence))
-        {
-            received = true;
-            receivedChecksumInt = std::stoi(receivedSequence);
-            break;
-        }
+        std::cout << "Could not receive a valid checksum!"
+                  << std::endl;
+
+        return 1;
     }
 
-    if (received)
-    {
-        std::cout << "\nPico received: "<< receivedSequence << std::endl;
+    std::cout << "Received checksum: "
+              << receivedChecksum << std::endl;
 
-        if (receivedChecksumInt == expectedChecksum)
-        {
-            std::cout << "COORDINATES SUCCESSFULLY RECEIVED!"<< std::endl;
-            Pa_Sleep(500);
-            player.playSequence("C", encoder);
-        
-        }
-        else
-        {
-            std::cout << "WARNING: Received data differs from sent data."
-                      << std::endl;
-        }
+    // --------------------------------
+    // 6. Sammenlign checksums
+    // --------------------------------
+
+    if (verify.verifyChecksum(originalData, receivedChecksum))
+    {
+        std::cout << "\nCHECKSUM MATCH!" << std::endl;
+        std::cout << "COORDINATES SUCCESSFULLY RECEIVED!"
+                  << std::endl;
+
+        // Fortæl robotten, at checksummen er korrekt
+        receiver.sendSequence("C");
     }
     else
     {
-        std::cout << "No coordinate sequence received from Pico."
+        std::cout << "\nCHECKSUM ERROR!" << std::endl;
+        std::cout << "Coordinates were not received correctly."
                   << std::endl;
+
+        // Fortæl robotten, at checksummen er forkert
+        receiver.sendSequence("D");
     }
+
+    std::cout << "\nDTMF communication finished."
+              << std::endl;
 
     return 0;
 }

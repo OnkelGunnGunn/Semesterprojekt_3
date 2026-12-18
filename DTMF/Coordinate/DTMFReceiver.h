@@ -16,7 +16,7 @@ public:
     DTMFReceiver();
     ~DTMFReceiver();
 
-    bool initialize(int deviceIndex = -1);
+    bool initialize(int deviceIndex = 1);
 
     void listInputDevices();
 

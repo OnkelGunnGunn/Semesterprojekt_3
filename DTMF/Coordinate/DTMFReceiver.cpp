@@ -142,39 +142,73 @@ void DTMFReceiver::sendSequence(const std::string& data)
 }
 
 // Modtag checksum med timeout.
+
 int DTMFReceiver::listenForChecksum(int timeoutSeconds)
 {
+    using clock = std::chrono::steady_clock;
+
+    auto deadline = clock::now() +
+                    std::chrono::seconds(timeoutSeconds);
+
     std::string received;
+    bool startReceived = false;
 
-    auto deadline =
-        std::chrono::steady_clock::now() +
-        std::chrono::seconds(timeoutSeconds);
+    std::cout << "Waiting for checksum sequence A...B..."
+              << std::endl;
 
-    while (std::chrono::steady_clock::now() < deadline &&
-           received.length() < 2)
+    while (clock::now() < deadline)
     {
         char digit = decoder.readKey();
 
         if (digit == '\0')
+            continue;
+
+        std::cout << "Checksum key received: "
+                  << digit << std::endl;
+
+        // Vent på startmarkør A
+        if (!startReceived)
         {
+            if (digit == 'A')
+            {
+                startReceived = true;
+            }
+
             continue;
         }
 
+        // B afslutter checksummen
+        if (digit == 'B')
+        {
+            if (received.empty())
+                return -1;
+
+            if (received.length() != 2)
+                return -1;
+
+            return std::stoi(received);
+        }
+
+        // Kun cifre er tilladt i checksummen
         if (digit < '0' || digit > '9')
         {
             return -1;
         }
 
         received += digit;
+
+        // Checksummen skal altid bestå af præcis to cifre
+        if (received.length() > 2)
+        {
+            return -1;
+        }
     }
 
-    if (received.length() != 2)
-    {
-        return -1;
-    }
+    std::cout << "Checksum timeout!" << std::endl;
 
-    return std::stoi(received);
+    return -1;
 }
+
 
 // Vent på C eller D fra afsenderen.
 char DTMFReceiver::waitForChecksumResponse(int timeoutSeconds)
