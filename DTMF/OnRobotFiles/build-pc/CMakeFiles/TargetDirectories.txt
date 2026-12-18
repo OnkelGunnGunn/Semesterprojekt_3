@@ -1,0 +1,4 @@
+/home/mbuhl/Desktop/School/3-semester/SemesterProject/Matlab/build-pc/CMakeFiles/robot_pov.dir
+/home/mbuhl/Desktop/School/3-semester/SemesterProject/Matlab/build-pc/CMakeFiles/dtmf_sounds.dir
+/home/mbuhl/Desktop/School/3-semester/SemesterProject/Matlab/build-pc/CMakeFiles/edit_cache.dir
+/home/mbuhl/Desktop/School/3-semester/SemesterProject/Matlab/build-pc/CMakeFiles/rebuild_cache.dir
