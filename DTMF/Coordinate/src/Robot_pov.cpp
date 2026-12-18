@@ -8,13 +8,26 @@
 #include "DTMFReceiver.h"
 #include "CommunicationProtocol.h"
 #include "Palle.h"
+#include "Coordinate.h"
 
 int main()
 {
     DTMFDecoder decode;
     DTMFReceiver receiver;
     CommunicationProtocol protocol;
-    Palle motor;
+    //Palle motor;
+    AudioPlayer audioPlayer;
+    DTMFEncoder encoder;
+
+
+    audioPlayer.initialize();
+    Coordinate position(22.2222, 22.2222, 67);
+
+    std::string fattyyy = "123456777777";
+    std::string PosToString = position.toString();
+    std::string EncodedData = encoder.encode(PosToString);
+    audioPlayer.playSequence(fattyyy, encoder);
+    //audioPlayer.playSequence(EncodedData, encoder);
 
     decode.listInputDevices();
 
@@ -25,12 +38,12 @@ int main()
         return 1;
     }
 
-    if (!motor.initialize())
-    {
-        std::cerr << "Motor initialization failed!"
-                  << std::endl;
-        return 1;
-    }
+    //if (!motor.initialize())
+    //{
+    //    std::cerr << "Motor initialization failed!"
+    //              << std::endl;
+    //    return 1;
+    //}
 
     std::cout << "Robot started and listening..."
               << std::endl;
@@ -143,14 +156,14 @@ int main()
             std::cout << "Action 11: OPEN"
                       << std::endl;
 
-            motor.rotateReverse(5000, 1);
+            //motor.rotateReverse(5000, 1);
         }
         else if (action == "99")
         {
             std::cout << "Action 99: CLOSE"
                       << std::endl;
 
-            motor.rotateForward(5000, 1);
+            //motor.rotateForward(5000, 1);
         }
 
         std::cout << "Message completed."
